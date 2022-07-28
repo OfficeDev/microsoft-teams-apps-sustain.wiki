@@ -3,19 +3,6 @@
 The estimate below assumes:
 - A user executes challenge acceptance or completion wholly 5 times a week.
 
-# [](/wiki/costestimate#sku-recommendations)SKU recommendations
-
-The recommended SKUs for a production environment are:
-- App Service: Standard(S1)
-- Azure SQL Database: Standard(S0)
-- Storage Accounts: Standard
-
-# [](/wiki/costestimate#estimated-load)Estimated load
-
-- **Data Storage**: 1GB Max
-- **App Service**: 
-- 
-
 # [](/wiki/costestimate#estimated-cost)Estimated cost
 
 IMPORTANT: This is only an estimate, based on the assumptions above. Your actual costs may vary.
@@ -58,6 +45,31 @@ Key Vault | N/A | N/A | Free
 </body>
 
 </html>
+
+# [](/wiki/costestimate#sku-recommendations)SKU recommendations
+
+The recommended SKUs for a production environment are:
+
+- App Service: Standard(S1)
+  - Factors that may change the recommended SKUs:
+    - If additional instance is needed.
+    - If redundancy is needed.
+- Azure SQL Database: Standard(S0)
+  - Factors that may change the recommended SKUs:
+    - Number of challenges.
+    - Number of users.
+- Storage Accounts: Standard
+  - Factors that may change the recommended SKUs:
+    - If significant capacity is needed for file uploads (photos).
+    - If redundancy is needed.
+
+# [](/wiki/costestimate#estimated-load)Estimated load
+
+- **Data Storage**: 100GB Max
+- **App Service**: 100 HTTP Requests per day
+- **SQL Database**: 100 MB
+
+
 
 
 
