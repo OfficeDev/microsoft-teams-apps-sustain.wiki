@@ -1,10 +1,10 @@
-## Assumptions
+# Assumptions
 
 
-## [](/wiki/costestimate#sku-recommendations)SKU recommendations
+# [](/wiki/costestimate#sku-recommendations)SKU recommendations
 
 
-## [](/wiki/costestimate#estimated-load)Estimated load
+# [](/wiki/costestimate#estimated-load)Estimated load
 
 
-## [](/wiki/costestimate#estimated-cost)Estimated cost
+# [](/wiki/costestimate#estimated-cost)Estimated cost
