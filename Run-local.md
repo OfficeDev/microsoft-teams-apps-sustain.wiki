@@ -67,14 +67,7 @@
 
 ![image](https://user-images.githubusercontent.com/84971522/181492733-33f50980-b7df-4f78-9014-48fccd85f968.png)
 
-
-
 ## Further reading
 
 - [Create Personal Tab App](https://docs.microsoft.com/en-us/microsoftteams/platform/tabs/how-to/create-personal-tab?pivots=node-java-script)
 
-***
-
-***
-
-***
