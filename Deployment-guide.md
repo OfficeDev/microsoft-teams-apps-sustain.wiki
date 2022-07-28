@@ -74,5 +74,87 @@ _**Note: A publish profile will be created upon following these steps.**_
 
 ## 4. Upload the file to Teams
 
-- Go to 
+- Go to [Microsoft Teams Admin Center](https://admin.teams.microsoft.com/policies/manage-apps) 
+- Click on Manage Apps and then click on Upload new app button
+  - ![image](https://user-images.githubusercontent.com/84971522/181500135-5b4fefe1-e5c7-46c2-bf69-279ab0c9234a.png)
+- Select the Manifest zip file and then upload the App
+  - ![image](https://user-images.githubusercontent.com/84971522/181500272-01be4d2d-99da-4465-b34e-298c3801ff48.png)
 
+- Manifest Guide
+
+```
+{
+    "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.13/MicrosoftTeams.schema.json",
+    "manifestVersion": "1.13",
+    "version": "1.0.0",
+    "id": "{Newly Generated GUID}",
+    "packageName": "com.microsoft.teams.sustainability",
+    "developer": {
+      "name": "TeamsAppDEV",
+      "websiteUrl": "{Client App URI}",
+      "privacyUrl": "{Client App URI}/privacy/",
+      "termsOfUseUrl": "{Client App URI}/termsofuse"
+    },
+    "icons": {
+      "color": "color.png",
+      "outline": "outline.png"
+    },
+    "name": {
+      "short": "NECSUS Sandbox",
+      "full": "NECSUS Sandbox"
+    },
+    "description": {
+      "short": "A hub for all things sustainability.",
+      "full": "A hub for all things sustainability."
+    },
+    "accentColor": "#FFFFFF",
+    "staticTabs": [
+      {
+        "entityId": "7dce04e2-927b-496b-b15e-2991036d46d4",
+        "scopes": [ "personal" ],
+        "context": [ "personalTab" ],
+        "name": "Home",
+        "contentUrl": "{Client App URI}/"
+      },
+      {
+        "entityId": "73980a9b-e0cf-4c3f-84c6-cd8f962f6402",
+        "scopes": [ "personal" ],
+        "context": [ "personalTab" ],
+        "name": "Challenges",
+        "contentUrl": "{Client App URI}/challenges"
+      },
+      {
+        "entityId": "37273aeb-12bd-4c09-a8f4-a90a5a744b8f",
+        "scopes": [ "personal" ],
+        "context": [ "personalTab" ],
+        "name": "Connect & Share",
+        "contentUrl": "{Client App URI}/yammer"
+      }
+    ],
+    "validDomains": [],
+    "activities": {
+      "activityTypes": [
+        {
+          "type": "userMention",
+          "description": "Personal mention activity",
+          "templateText": "{actor} mentioned you"
+        }
+      ]
+    },
+    "webApplicationInfo": {
+      "id": "{Client Id}",
+      "resource": "{Exposed API scope eg. api://client-app-uri}"
+    },
+    "authorization": {
+      "permissions": {
+        "resourceSpecific": [
+          {
+            "name": "TeamsActivity.Send.Group",
+            "type": "Application"
+          }
+        ]
+      }
+    }
+  }
+```
+- All the values inside { } (braces), needs to be changed based on the Azure Resources and App Registration.
