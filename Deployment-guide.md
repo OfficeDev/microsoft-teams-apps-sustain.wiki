@@ -158,3 +158,6 @@ _**Note: A publish profile will be created upon following these steps.**_
   }
 ```
 - All the values inside { } (braces), needs to be changed based on the Azure Resources and App Registration.
+
+# Further Reading
+- Steps 1 to 3 can be automated using Azure Devops CI/CD Build & Release Pipelines, see this [link](https://docs.microsoft.com/en-us/azure/devops/pipelines/targets/webapp?view=azure-devops&tabs=windows%2Cclassic) for more info.
