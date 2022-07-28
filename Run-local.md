@@ -8,6 +8,7 @@
 - Node JS
 - Teams Account with side-loading enabled, please see this [link](https://docs.microsoft.com/en-us/microsoftteams/platform/concepts/deploy-and-publish/apps-upload) more information about side-loading an application. 
 - App Registration
+- A developer tenant with O365 subscription and Teams side-loading app enabled
 
 ## To try this sample
 ### API
