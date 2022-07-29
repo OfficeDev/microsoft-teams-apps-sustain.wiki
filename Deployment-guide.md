@@ -16,6 +16,21 @@ You will need:
 
 - A developer tenant with O365 subscription and Teams side-loading app enabled.
 
+- App Registration
+  - To create an app registration, see this [link](https://docs.microsoft.com/en-us/azure/active-directory/develop/quickstart-register-app) for instructions.
+
+- API Permission in App Registration
+  - Microsoft Graph
+    - People.Read (Delegated)
+    - User.Read (Delegated)
+  - SharePoint
+    - Sites.Search.All (Delegated, requires Admin Consent)
+
+- Azure Key Vault Set Up
+  - See the configured secrets [here](https://github.com/OfficeDev/microsoft-teams-apps-sustain/wiki/Data-stores#azure-keyvault).
+  - To access/view the secrets make sure to assign a key vault access policy, see this [link](https://docs.microsoft.com/en-us/azure/key-vault/general/assign-access-policy?tabs=azure-portal) for more info.
+
+
 # Manual Deployment
 
 ## 1. Deploy to your Azure subscription
@@ -159,5 +174,20 @@ _**Note: A publish profile will be created upon following these steps.**_
 ```
 - All the values inside { } (braces), needs to be changed based on the Azure Resources and App Registration.
 
+--- 
+
+## 5. Include Web UI (client) URL in CORS Allowed Origins of Web API
+
+- Navigate to the App Service of the API in Azure Portal
+- Look for the CORS under API section
+- In the CORS page:
+  - ![image](https://user-images.githubusercontent.com/23717904/181721171-9c27db7a-5a74-4501-ba28-24b326067b7a.png)
+  - Check the "Enable Access-Control-Allow-Credentials"
+  - Add the URL of the Web UI in the Allowed Origins
+  - Click Save
+
+---
+
 # Further Reading
 - Steps 1 to 3 can be automated using Azure Devops CI/CD Build & Release Pipelines, see this [link](https://docs.microsoft.com/en-us/azure/devops/pipelines/targets/webapp?view=azure-devops&tabs=windows%2Cclassic) for more info.
+- ARM Template deployment requires resource provider, see this [link](https://docs.microsoft.com/en-us/azure/azure-resource-manager/management/resource-providers-and-types#register-resource-provider-1) for more info.

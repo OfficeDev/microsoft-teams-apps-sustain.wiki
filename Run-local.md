@@ -18,7 +18,8 @@
 - BlobStorage
 - PnPCore
 - ConnectionStrings.Sustainability
-3. Run API
+3. Sign in to Azure CLI using PowerShell with the "az login" command
+4. Run API
 
 ![image](images/181466139-82086545-5484-4ac7-8fdd-2700e4cda1a4.png)
 
