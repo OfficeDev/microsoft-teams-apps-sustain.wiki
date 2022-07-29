@@ -159,5 +159,18 @@ _**Note: A publish profile will be created upon following these steps.**_
 ```
 - All the values inside { } (braces), needs to be changed based on the Azure Resources and App Registration.
 
+--- 
+
+## 5. Include Web UI (client) URL in CORS Allowed Origin of Web API
+
+- Navigate to the App Service of the API in Azure Portal
+- Look for the CORS under API section
+- In the CORS page:
+  - Check the "Enable Access-Control-Allow-Credentials"
+  - Add the URL of the Web UI in the Allowed Origins
+  - Click Save
+
+---
+
 # Further Reading
 - Steps 1 to 3 can be automated using Azure Devops CI/CD Build & Release Pipelines, see this [link](https://docs.microsoft.com/en-us/azure/devops/pipelines/targets/webapp?view=azure-devops&tabs=windows%2Cclassic) for more info.
