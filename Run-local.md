@@ -20,7 +20,7 @@
 - ConnectionStrings.Sustainability
 3. Run API
 
-![image](https://user-images.githubusercontent.com/84971522/181466139-82086545-5484-4ac7-8fdd-2700e4cda1a4.png)
+![image](images/181466139-82086545-5484-4ac7-8fdd-2700e4cda1a4.png)
 
 
 
@@ -62,11 +62,11 @@
 * On the top right corner of Teams App.
 * Navigate to About > Developer View
 
-![image](https://user-images.githubusercontent.com/84971522/181492371-a7b394c1-54e6-422e-9ddc-d544b376194e.png)
+![image](images/181492371-a7b394c1-54e6-422e-9ddc-d544b376194e.png)
 
 * After switching to Developer View, right click to Teams App Icon and open dev tools
 
-![image](https://user-images.githubusercontent.com/84971522/181492733-33f50980-b7df-4f78-9014-48fccd85f968.png)
+![image](images/181492733-33f50980-b7df-4f78-9014-48fccd85f968.png)
 
 ## Further reading
 
