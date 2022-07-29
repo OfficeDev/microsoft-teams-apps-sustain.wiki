@@ -16,6 +16,9 @@ You will need:
 
 - A developer tenant with O365 subscription and Teams side-loading app enabled.
 
+- App Registration
+  - To create an app registration, see this [link](https://docs.microsoft.com/en-us/azure/active-directory/develop/quickstart-register-app) for instructions.
+
 - API Permission in App Registration
   - Microsoft Graph
     - People.Read (Delegated)
