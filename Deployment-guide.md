@@ -161,7 +161,7 @@ _**Note: A publish profile will be created upon following these steps.**_
 
 --- 
 
-## 5. Include Web UI (client) URL in CORS Allowed Origin of Web API
+## 5. Include Web UI (client) URL in CORS Allowed Origins of Web API
 
 - Navigate to the App Service of the API in Azure Portal
 - Look for the CORS under API section
