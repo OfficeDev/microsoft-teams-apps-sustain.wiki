@@ -166,6 +166,7 @@ _**Note: A publish profile will be created upon following these steps.**_
 - Navigate to the App Service of the API in Azure Portal
 - Look for the CORS under API section
 - In the CORS page:
+  - ![image](https://user-images.githubusercontent.com/23717904/181721171-9c27db7a-5a74-4501-ba28-24b326067b7a.png)
   - Check the "Enable Access-Control-Allow-Credentials"
   - Add the URL of the Web UI in the Allowed Origins
   - Click Save
