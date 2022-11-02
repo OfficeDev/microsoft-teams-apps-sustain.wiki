@@ -19,6 +19,7 @@ To begin, you will need:
 # Manual Deployment
 
 ## 1. Update parameters file
+### a. Update azuredeploy.parameters.json files parameters - 
 - Download the whole solution folder from GitHub
 - Unzip the files to a folder
 - Navigate to the below path to open “azuredeploy.parameters.json” 
@@ -29,9 +30,99 @@ To begin, you will need:
   - tenant_id – id of the tenant/directory, can be retrieved from [Properties - Microsoft Azure](https://portal.azure.com/#view/Microsoft_AAD_IAM/TenantPropertiesBlade)
   - subscription_id - id of the subscription, can be retrieved from [azure subscription](https://portal.azure.com/#view/Microsoft_Azure_Billing/SubscriptionsBlade)
 
+### b. Web & API Parameters Configuration
+#### WEB
+ - Navigate to the below path to open “config.json”.
+   - `<<Path of extracted project folder>>\WebUI\build\config.json`
+ - Modify below values -
+   - REACT_APP_BASE_URL": {Azure API App service url},
+   - "REACT_APP_TEAMS_APP_ID": "48fe6333-5b87-42a6-c800-2735fdd5e70c",
+   - "REACT_APP_CHALLENGE_PAGE_ID": "56542934-1b74-409f-8d73-6b8e585043d8",
+   - "REACT_APP_HOME_PAGE_ID": "fdc7f83b-acb4-495a-b024-025199d0ab67"
 
-## 2. Deploy to Azure subscription
-### Execute Scripts
+#### API
+ - Navigate to the below path to open "appsettings.json" and update tenant ID.
+   - `<<Path of extracted project folder>>\WebAPI\appsettings.json`
+ - Navigate to the below path to open "appsettings.Production.json" and update below values -
+   - `"Audiences": "api://{API App service url}/{App Registration Client ID} {App  Registration Client ID}"`
+   - `"ClientId": "{App Registration Client ID}"`
+   - `"ClientSecret": "{App Registration Client secret}"`
+   - `"KeyVaultName": "{Key valult name)"`
+   - `"SharePointDomain": "{xxxxxxxxxx.sharepoint.com}"`
+   - `"UserAgent": "ISV|{App Name}|Sustainability"`
+ - `Note – In “User Agent”, App Name can be anything, but it is recommended to update the same app name which we provided in “azuredeploy.parameters.json” in path "<<Path of extracted project folder>>\Deployment\Azure\azuredeploy.parameters.json”. `
+### c. Update manifest.json file parameters
+ - Go to the below path and open the ‘manifest.json’ file and update below highlighted values – 
+   - `{
+    "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.13/MicrosoftTeams.schema.json",
+    "manifestVersion": "1.13",
+    "version": "1.0.0",
+    "id": "{Newly Generated GUID}",
+    "packageName": "com.microsoft.teams.sustain",
+  "developer": {
+    "name": "Microsoft",
+    "websiteUrl": "{Client App URI}",
+    "privacyUrl": "{Client App URI}/privacy/",
+    "termsOfUseUrl": "{Client App URI} /termsofuse"
+  },
+    "icons": {
+        "color": "color.png",
+        "outline": "outline.png"
+    },
+    "name": {
+        "short": "Sustain",
+        "full": "Sustain"
+    },
+    "description": {
+        "short": "",
+        "full": ""
+    },
+    "accentColor": "#FFFFFF",
+    "staticTabs": [
+      {
+        "entityId": "fdc7f83b-acb4-495a-b024-025199d0ab67",
+        "scopes": [
+          "personal"
+        ],
+        "context": [
+          "personalTab"
+        ],
+        "name": "Home",
+        "contentUrl": "{Client App URI}"
+      },
+      {
+        "entityId": "56542934-1b74-409f-8d73-6b8e585043d8",
+        "scopes": [
+          "personal"
+        ],
+        "context": [
+          "personalTab"
+        ],
+        "name": "Challenges",
+        "contentUrl": "{Client App URI}/challenges"
+      },
+      {
+        "entityId": "c5bbb411-48e3-48d8-85eb-9ce6e5818a1f",
+        "scopes": [
+          "personal"
+        ],
+        "context": [
+          "personalTab"
+        ],
+        "name": "Connect & Share",
+        "contentUrl": "{Client App URI}/yammer"
+      }
+    ],
+    "validDomains": [],
+  "webApplicationInfo": {
+    "id": “{App registration Client Id}",
+    "resource": "{Exposed API application ID Uri eg. api://client-app-uri}"
+  }
+}
+`
+
+## 2. Execute Scripts
+### a. Deploy Resources to Azure subscription
 Please follow the steps below to deploy the app template:
 - Open the windows PowerShell and navigate to the azure deployment folder by typing the following command below:
   - `cd “<<Path of extracted project folder>>\deployment\azure”`
@@ -51,6 +142,29 @@ Please follow the steps below to deploy the app template:
 ![image](https://user-images.githubusercontent.com/116639881/199462056-9b4a68aa-2b41-44df-ae78-5bd41e7fb064.png)
 - A sign-in will prompt again for creation of app registration, after a successful sign-in, an app registration should be created.
 ![image](https://user-images.githubusercontent.com/116639881/199462117-71c4fede-63f9-43ef-8d27-d0276147e362.png)
+
+### b. Deploy Web & API
+- Open PowerShell (if PowerShell window is already open, make sure to close and open it) and navigate to Deployment folder by typing the command below
+  - `cd <<Path of extract project folder>>\Deployment\Azure`
+- Run the deployment by typing the following command below - 
+  - `.\Deploy-Application`
+- Supply the following parameters as mentioned below –
+  - `$tenantId = '<<GUID - Id of tenant>>'`
+  - `$subscriptionId = '<<GUID - Id of subscription>>'`
+  - `$resource_group_name = '<<Name of resource group eg. sustain-app-demo>>'`
+  - `$app_service_web_name = '<<Name of Azure App Service of Web eg. sustain-app-web>>'`
+  - `$app_service_api_name = '<<Name of Azure App Service for API eg. sustain-app-api>>'`
+  - `$project_path = '<<Local path of project eg. C:\Users\<UserName>\Desktop\SUSTAINABILITY SUPPORT\microsoft-teams-apps-sustain-main_updated\microsoft-teams-apps-sustain-main\>>'`
+
+  - ![image](https://user-images.githubusercontent.com/116639881/199502930-b09e64b2-0846-4ba8-ae5b-55baff21d9fa.png)
+- You will be prompted to sign-in, type the credentials of the user account that connects to Azure Portal.
+- Press "Y" to confirm deployment to API.
+- Press "Y" to confirm deployment to Web.
+- Successful deployment should look like this:
+- ![image](https://user-images.githubusercontent.com/116639881/199503523-46d9b7f1-f201-41fc-90f4-a44a63a5a39c.png)
+
+
+
 
 ## 3. App Registration Configuration
 - Navigate to the App Registration that was recently created.
@@ -167,6 +281,28 @@ Below are the steps to add secrets which will be required later -
 - There should be a total of 4 secrets to the Key Vault.
 - ![image](https://user-images.githubusercontent.com/116639881/199497695-eaf3196e-40f8-40de-bdcb-17802729c1ec.png)
 
+## 6. Upload the file to Teams
+ - Go to the below path - 
+   - `<<Path of extracted project folder>>/Deployment/Teams/prod`
+ - Select "color.png","manifest.json","outline.png" and send to "compressed folder" and rename the compressed folder to "Sustainability".
+ - ![image](https://user-images.githubusercontent.com/116639881/199505629-d01b75f0-a9d4-47a2-b97d-9ba2b94036f4.png)
+ - Go to [Microsoft Teams Admin Center](https://admin.teams.microsoft.com/policies/manage-apps)
+ - Click on Manage Apps and then click on Upload new app button.
+ - ![image](https://user-images.githubusercontent.com/116639881/199505768-57ec17c6-cfc4-43d9-9be9-0551d8d9cfbd.png)
+ - Select the Manifest zip file and then upload the compressed folder “Sustainability.zip” created in above step.
+ - ![image](https://user-images.githubusercontent.com/116639881/199505876-aca28dc0-9c67-42c7-b3c4-cc2fd846a0bb.png)
+
+## 7. Include Web UI (client) URL in CORS Allowed Origins of Web API
+ - Navigate to the App Service of the API in Azure Portal
+ - Look for the CORS under API section
+ - In the CORS page:
+ - ![image](https://user-images.githubusercontent.com/116639881/199506064-693a2c7e-5655-4e2a-a200-018ac71e157e.png)
+   - Check the "Enable Access-Control-Allow-Credentials".
+   - Add the URL of the Web UI in the Allowed Origins.
+   - Click Save.
+
+# Troubleshooting
+Please check the [Troubleshooting](https://github.com/OfficeDev/microsoft-teams-apps-company-communicator/wiki/Troubleshooting-powershell-script) guide.
 
 
 
@@ -199,197 +335,6 @@ Below are the steps to add secrets which will be required later -
 
 
 
-# Prerequisites
-
-You will need:
-- Tools for Deployment
-  - VS Code with Azure Tools extension
-  - Visual Studio 2022
-
-- An Azure subscription where you can create the following kinds of resources:
-  - App Service (2)
-  - App Service Plan (2)
-  - Azure SQL Server 
-  - Azure SQL Database
-  - Azure Storage Account
-  - Azure Key Vault
-  - App Registration
-
-- A developer tenant with O365 subscription and Teams side-loading app enabled.
-
-- App Registration
-  - To create an app registration, see this [link](https://docs.microsoft.com/en-us/azure/active-directory/develop/quickstart-register-app) for instructions.
-
-- API Permission in App Registration
-  - Microsoft Graph
-    - People.Read (Delegated)
-    - User.Read (Delegated)
-  - SharePoint
-    - Sites.Search.All (Delegated, requires Admin Consent)
-
-- Azure Key Vault Set Up
-  - See the configured secrets [here](https://github.com/OfficeDev/microsoft-teams-apps-sustain/wiki/Data-stores#azure-keyvault).
-  - To access/view the secrets make sure to assign a key vault access policy, see this [link](https://docs.microsoft.com/en-us/azure/key-vault/general/assign-access-policy?tabs=azure-portal) for more info.
 
 
-# Manual Deployment
 
-## 1. Deploy to your Azure subscription
-
-Please follow below steps to deploy app template:
-- Download the whole solution folder from GitHub.
-- Unzip the files to a folder.
-- Open the solution file using Visual Studio 2022.
-- Navigate to Deployment/Azure folder on solution explorer.
-- Right click on ARM Template Project and click deploy.
-  - ![image](images/181494986-b1392337-60e7-4b98-b33d-006fb058dc3d.png)
-- Select the proper Subscription & Resource Group.
-  - ![image](images/181495441-c3180ab1-36ce-459d-acec-8e770c164920.png)
-- Click on "Edit Parameters" and Edit the parameter files as needed.
-  - ![image](images/181495626-9e88fe4b-9e08-4c61-a505-a580bfbfda79.png)
-
-**_Note: This should spin-up all the resources needed for the App._**
-- ![image](images/181495805-1488aa6d-463b-4e21-ac27-7b63ae15d6f2.png)
-
----
-## 2. Deploy the API
-- Modify the AppSettings.json files as needed. 
-  - ![image](images/181497159-8bbc3511-b184-48c5-821e-da2db699830d.png)
-  - All the values inside { } (braces) needs to be changed based on the Azure Resources that was deployed.
-- Right click on the WebAPI project and click "Publish" button.
-  - ![image](images/181497430-e0a17691-de68-4407-80cf-ebea7d937c67.png)
-  - Configure Target as Azure.
-    - ![image](images/181497560-50e640e0-e9d0-42ee-92fb-bd0facbe69a2.png)
-  - Select Specific Target as Azure App Service (Windows)
-    - ![image](images/181497635-8827a3de-842c-4572-8a19-1bf3ed140dce.png)
-  - Look for the proper App Service resource for the API
-    - ![image](images/181497748-272b7b4e-bde9-4779-ac48-2e6f6e89c6bf.png)
-  - Skip the step for API Management 
-    - ![image](images/181497831-5d6e090f-6ede-4a9c-a831-d974170fd9a7.png)
-  - Click on Finish
-
-_**Note: A publish profile will be created upon following these steps.**_
-- ![image](images/181497994-1db19b44-52bb-476d-9152-385f83c691c8.png)
-
----
-## 3. Deploy the React App
-
-- Open Visual Studio Code
-- Navigate to the WebUI Project
-  - ![image](images/181498272-90709a82-ef80-440e-8dc3-295c7fd590ee.png)
-- Run `npm install` on the terminal of Visual Studio Code
-  - ![image](images/181498408-be81a95e-6cba-484d-aec5-909b841c0e78.png)
-- Run `npm run build`
-  - ![image](images/181498526-b216530c-ab63-4dda-93a4-c3c62f977314.png)
-- Navigate to Azure Tools on VS Code, when logged in as a User, you should be able to navigate to the App Service where the UI will be installed.
-  - ![image](images/181498847-9b1d4be7-ede5-4cb2-80e8-2cf34c6f7457.png)
-- Right click on the App Service for UI, click "Deploy to Web App.."
-  - ![image](images/181499036-9c2bcc66-a2ea-47c3-a28e-0f92232d48c5.png)
-
----
-
-## 4. Upload the file to Teams
-
-- Go to [Microsoft Teams Admin Center](https://admin.teams.microsoft.com/policies/manage-apps) 
-- Click on Manage Apps and then click on Upload new app button
-  - ![image](images/181500135-5b4fefe1-e5c7-46c2-bf69-279ab0c9234a.png)
-- Select the Manifest zip file and then upload the App
-  - ![image](images/181500272-01be4d2d-99da-4465-b34e-298c3801ff48.png)
-
-- Manifest Guide
-
-```
-{
-    "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.13/MicrosoftTeams.schema.json",
-    "manifestVersion": "1.13",
-    "version": "1.0.0",
-    "id": "{Newly Generated GUID}",
-    "packageName": "com.microsoft.teams.sustainability",
-    "developer": {
-      "name": "TeamsAppDEV",
-      "websiteUrl": "{Client App URI}",
-      "privacyUrl": "{Client App URI}/privacy/",
-      "termsOfUseUrl": "{Client App URI}/termsofuse"
-    },
-    "icons": {
-      "color": "color.png",
-      "outline": "outline.png"
-    },
-    "name": {
-      "short": "NECSUS Sandbox",
-      "full": "NECSUS Sandbox"
-    },
-    "description": {
-      "short": "A hub for all things sustainability.",
-      "full": "A hub for all things sustainability."
-    },
-    "accentColor": "#FFFFFF",
-    "staticTabs": [
-      {
-        "entityId": "7dce04e2-927b-496b-b15e-2991036d46d4",
-        "scopes": [ "personal" ],
-        "context": [ "personalTab" ],
-        "name": "Home",
-        "contentUrl": "{Client App URI}/"
-      },
-      {
-        "entityId": "73980a9b-e0cf-4c3f-84c6-cd8f962f6402",
-        "scopes": [ "personal" ],
-        "context": [ "personalTab" ],
-        "name": "Challenges",
-        "contentUrl": "{Client App URI}/challenges"
-      },
-      {
-        "entityId": "37273aeb-12bd-4c09-a8f4-a90a5a744b8f",
-        "scopes": [ "personal" ],
-        "context": [ "personalTab" ],
-        "name": "Connect & Share",
-        "contentUrl": "{Client App URI}/yammer"
-      }
-    ],
-    "validDomains": [],
-    "activities": {
-      "activityTypes": [
-        {
-          "type": "userMention",
-          "description": "Personal mention activity",
-          "templateText": "{actor} mentioned you"
-        }
-      ]
-    },
-    "webApplicationInfo": {
-      "id": "{Client Id}",
-      "resource": "{Exposed API scope eg. api://client-app-uri}"
-    },
-    "authorization": {
-      "permissions": {
-        "resourceSpecific": [
-          {
-            "name": "TeamsActivity.Send.Group",
-            "type": "Application"
-          }
-        ]
-      }
-    }
-  }
-```
-- All the values inside { } (braces), needs to be changed based on the Azure Resources and App Registration.
-
---- 
-
-## 5. Include Web UI (client) URL in CORS Allowed Origins of Web API
-
-- Navigate to the App Service of the API in Azure Portal
-- Look for the CORS under API section
-- In the CORS page:
-  - ![image](https://user-images.githubusercontent.com/23717904/181721171-9c27db7a-5a74-4501-ba28-24b326067b7a.png)
-  - Check the "Enable Access-Control-Allow-Credentials"
-  - Add the URL of the Web UI in the Allowed Origins
-  - Click Save
-
----
-
-# Further Reading
-- Steps 1 to 3 can be automated using Azure Devops CI/CD Build & Release Pipelines, see this [link](https://docs.microsoft.com/en-us/azure/devops/pipelines/targets/webapp?view=azure-devops&tabs=windows%2Cclassic) for more info.
-- ARM Template deployment requires resource provider, see this [link](https://docs.microsoft.com/en-us/azure/azure-resource-manager/management/resource-providers-and-types#register-resource-provider-1) for more info.
-***
