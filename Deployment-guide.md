@@ -19,107 +19,15 @@ To begin, you will need:
 # Manual Deployment
 
 ## 1. Update parameters file
-### a. Update azuredeploy.parameters.json files parameters - 
 - Download the whole solution folder from GitHub
 - Unzip the files to a folder
 - Navigate to the below path to open “azuredeploy.parameters.json” 
   - `<<Path of extracted project folder>>\Deployment\Azure\azuredeploy.parameters.json`
 - Update the following parameters on azuredeploy.parameters.json
-  - app_name – name of the application in lowercase. Please make sure to have app name in lowercase.
-  - environment_suffix – (optional, eg. dev|int|prod)
-  - tenant_id – id of the tenant/directory, can be retrieved from [Properties - Microsoft Azure](https://portal.azure.com/#view/Microsoft_AAD_IAM/TenantPropertiesBlade)
-  - subscription_id - id of the subscription, can be retrieved from [azure subscription](https://portal.azure.com/#view/Microsoft_Azure_Billing/SubscriptionsBlade)
-
-### b. Web & API Parameters Configuration
-#### WEB
- - Navigate to the below path to open “config.json”.
-   - `<<Path of extracted project folder>>\WebUI\build\config.json`
- - Modify below values -
-   - REACT_APP_BASE_URL": {Azure API App service url},
-   - "REACT_APP_TEAMS_APP_ID": "48fe6333-5b87-42a6-c800-2735fdd5e70c",
-   - "REACT_APP_CHALLENGE_PAGE_ID": "56542934-1b74-409f-8d73-6b8e585043d8",
-   - "REACT_APP_HOME_PAGE_ID": "fdc7f83b-acb4-495a-b024-025199d0ab67"
-
-#### API
- - Navigate to the below path to open "appsettings.json" and update tenant ID.
-   - `<<Path of extracted project folder>>\WebAPI\appsettings.json`
- - Navigate to the below path to open "appsettings.Production.json" and update below values -
-   - `"Audiences": "api://{API App service url}/{App Registration Client ID} {App  Registration Client ID}"`
-   - `"ClientId": "{App Registration Client ID}"`
-   - `"ClientSecret": "{App Registration Client secret}"`
-   - `"KeyVaultName": "{Key valult name)"`
-   - `"SharePointDomain": "{xxxxxxxxxx.sharepoint.com}"`
-   - `"UserAgent": "ISV|{App Name}|Sustainability"`
- - `Note – In “User Agent”, App Name can be anything, but it is recommended to update the same app name which we provided in “azuredeploy.parameters.json” in path "<<Path of extracted project folder>>\Deployment\Azure\azuredeploy.parameters.json”. `
-### c. Update manifest.json file parameters
- - Go to the below path and open the ‘manifest.json’ file and update below highlighted values – 
-   - `{
-    "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.13/MicrosoftTeams.schema.json",
-    "manifestVersion": "1.13",
-    "version": "1.0.0",
-    "id": "{Newly Generated GUID}",
-    "packageName": "com.microsoft.teams.sustain",
-  "developer": {
-    "name": "Microsoft",
-    "websiteUrl": "{Client App URI}",
-    "privacyUrl": "{Client App URI}/privacy/",
-    "termsOfUseUrl": "{Client App URI} /termsofuse"
-  },
-    "icons": {
-        "color": "color.png",
-        "outline": "outline.png"
-    },
-    "name": {
-        "short": "Sustain",
-        "full": "Sustain"
-    },
-    "description": {
-        "short": "",
-        "full": ""
-    },
-    "accentColor": "#FFFFFF",
-    "staticTabs": [
-      {
-        "entityId": "fdc7f83b-acb4-495a-b024-025199d0ab67",
-        "scopes": [
-          "personal"
-        ],
-        "context": [
-          "personalTab"
-        ],
-        "name": "Home",
-        "contentUrl": "{Client App URI}"
-      },
-      {
-        "entityId": "56542934-1b74-409f-8d73-6b8e585043d8",
-        "scopes": [
-          "personal"
-        ],
-        "context": [
-          "personalTab"
-        ],
-        "name": "Challenges",
-        "contentUrl": "{Client App URI}/challenges"
-      },
-      {
-        "entityId": "c5bbb411-48e3-48d8-85eb-9ce6e5818a1f",
-        "scopes": [
-          "personal"
-        ],
-        "context": [
-          "personalTab"
-        ],
-        "name": "Connect & Share",
-        "contentUrl": "{Client App URI}/yammer"
-      }
-    ],
-    "validDomains": [],
-  "webApplicationInfo": {
-    "id": “{App registration Client Id}",
-    "resource": "{Exposed API application ID Uri eg. api://client-app-uri}"
-  }
-}
-`
+  - app_name – Name of the application in lowercase. **Make sure to have app name in lowercase**.
+  - environment_suffix – It can be optional, e.g., dev|int|prod.
+  - tenant_id – Tenant Id of the Azure subscription. Copy tenant id from [Properties - Microsoft Azure](https://portal.azure.com/#view/Microsoft_AAD_IAM/TenantPropertiesBlade)
+  - subscription_id - Azure subscription to deploy the solution to (MUST be associated with the Azure AD of the Office 365 tenant that you wish to deploy this solution to.) e.g., 22f602c4-1b8f-46df-8b73-45d7bdfbf58e.It can be retrieved from [azure subscription](https://portal.azure.com/#view/Microsoft_Azure_Billing/SubscriptionsBlade)
 
 ## 2. Execute Scripts
 ### a. Deploy Resources to Azure subscription
@@ -142,28 +50,6 @@ Please follow the steps below to deploy the app template:
 ![image](https://user-images.githubusercontent.com/116639881/199462056-9b4a68aa-2b41-44df-ae78-5bd41e7fb064.png)
 - A sign-in will prompt again for creation of app registration, after a successful sign-in, an app registration should be created.
 ![image](https://user-images.githubusercontent.com/116639881/199462117-71c4fede-63f9-43ef-8d27-d0276147e362.png)
-
-### b. Deploy Web & API
-- Open PowerShell (if PowerShell window is already open, make sure to close and open it) and navigate to Deployment folder by typing the command below
-  - `cd <<Path of extract project folder>>\Deployment\Azure`
-- Run the deployment by typing the following command below - 
-  - `.\Deploy-Application`
-- Supply the following parameters as mentioned below –
-  - `$tenantId = '<<GUID - Id of tenant>>'`
-  - `$subscriptionId = '<<GUID - Id of subscription>>'`
-  - `$resource_group_name = '<<Name of resource group eg. sustain-app-demo>>'`
-  - `$app_service_web_name = '<<Name of Azure App Service of Web eg. sustain-app-web>>'`
-  - `$app_service_api_name = '<<Name of Azure App Service for API eg. sustain-app-api>>'`
-  - `$project_path = '<<Local path of project eg. C:\Users\<UserName>\Desktop\SUSTAINABILITY SUPPORT\microsoft-teams-apps-sustain-main_updated\microsoft-teams-apps-sustain-main\>>'`
-
-  - ![image](https://user-images.githubusercontent.com/116639881/199502930-b09e64b2-0846-4ba8-ae5b-55baff21d9fa.png)
-- You will be prompted to sign-in, type the credentials of the user account that connects to Azure Portal.
-- Press "Y" to confirm deployment to API.
-- Press "Y" to confirm deployment to Web.
-- Successful deployment should look like this:
-- ![image](https://user-images.githubusercontent.com/116639881/199503523-46d9b7f1-f201-41fc-90f4-a44a63a5a39c.png)
-
-
 
 
 ## 3. App Registration Configuration
@@ -281,8 +167,50 @@ Below are the steps to add secrets which will be required later -
 - There should be a total of 4 secrets to the Key Vault.
 - ![image](https://user-images.githubusercontent.com/116639881/199497695-eaf3196e-40f8-40de-bdcb-17802729c1ec.png)
 
-## 6. Upload the file to Teams
- - Go to the below path - 
+## 6. Web & API Configuration
+### a. WEB
+ - Navigate to the below path to open “config.json”.
+   - `<<Path of extracted project folder>>\WebUI\build\config.json`
+ - Modify below values -
+   - REACT_APP_BASE_URL": {Azure API App service url},
+   - "REACT_APP_TEAMS_APP_ID": "48fe6333-5b87-42a6-c800-2735fdd5e70c",
+   - "REACT_APP_CHALLENGE_PAGE_ID": "56542934-1b74-409f-8d73-6b8e585043d8",
+   - "REACT_APP_HOME_PAGE_ID": "fdc7f83b-acb4-495a-b024-025199d0ab67"
+
+### b. API
+ - Navigate to the below path to open "appsettings.json" and update tenant ID.
+   - `<<Path of extracted project folder>>\WebAPI\appsettings.json`
+ - Navigate to the below path to open "appsettings.Production.json" and update below values -
+   - `"Audiences": "api://{API App service url}/{App Registration Client ID} {App  Registration Client ID}"`
+   - `"ClientId": "{App Registration Client ID}"`
+   - `"ClientSecret": "{App Registration Client secret}"`
+   - `"KeyVaultName": "{Key valult name)"`
+   - `"SharePointDomain": "{xxxxxxxxxx.sharepoint.com}"`
+   - `"UserAgent": "ISV|{App Name}|Sustainability"`
+ - `Note – In “User Agent”, App Name can be anything, but it is recommended to update the same app name which we provided in “azuredeploy.parameters.json” in path "<<Path of extracted project folder>>\Deployment\Azure\azuredeploy.parameters.json”. 
+
+## 7. Deploy Web & API
+- Open PowerShell (if PowerShell window is already open, make sure to close and open it) and navigate to Deployment folder by typing the command below
+  - `cd <<Path of extract project folder>>\Deployment\Azure`
+- Run the deployment by typing the following command below - 
+  - `.\Deploy-Application`
+- Supply the following parameters as mentioned below –
+  - `$tenantId = '<<GUID - Id of tenant>>'`
+  - `$subscriptionId = '<<GUID - Id of subscription>>'`
+  - `$resource_group_name = '<<Name of resource group eg. sustain-app-demo>>'`
+  - `$app_service_web_name = '<<Name of Azure App Service of Web eg. sustain-app-web>>'`
+  - `$app_service_api_name = '<<Name of Azure App Service for API eg. sustain-app-api>>'`
+  - `$project_path = '<<Local path of project eg. C:\Users\<UserName>\Desktop\SUSTAINABILITY SUPPORT\microsoft-teams-apps-sustain-main_updated\microsoft-teams-apps-sustain-main\>>'`
+
+  - ![image](https://user-images.githubusercontent.com/116639881/199502930-b09e64b2-0846-4ba8-ae5b-55baff21d9fa.png)
+- You will be prompted to sign-in, type the credentials of the user account that connects to Azure Portal.
+- Press "Y" to confirm deployment to API.
+- Press "Y" to confirm deployment to Web.
+- Successful deployment should look like this:
+- ![image](https://user-images.githubusercontent.com/116639881/199503523-46d9b7f1-f201-41fc-90f4-a44a63a5a39c.png)`
+
+## 8. Upload the file to Teams
+ - Go to the below path to open "config.json"- 
    - `<<Path of extracted project folder>>/Deployment/Teams/prod`
  - Select "color.png","manifest.json","outline.png" and send to "compressed folder" and rename the compressed folder to "Sustainability".
  - ![image](https://user-images.githubusercontent.com/116639881/199505629-d01b75f0-a9d4-47a2-b97d-9ba2b94036f4.png)
