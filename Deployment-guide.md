@@ -55,7 +55,7 @@ Please follow the steps below to deploy the app template:
 
 - ![Picture1](https://user-images.githubusercontent.com/116639881/199468908-85482c01-c00e-418a-af21-8330a3143b04.png)
 
-- Select <App Name>-app-registration.
+- Select {{App Name}}-app-registration.
   - API Permissions
     - Add the following API delegated Permissions:
       - Microsoft.Graph
@@ -64,11 +64,68 @@ Please follow the steps below to deploy the app template:
       - SharePoint
         - Sites.Search.All
         - ![image](https://user-images.githubusercontent.com/116639881/199472800-3bcf642d-9b3f-4a10-a32a-5236c175a22f.png)
-
-
-
     - Grant admin consent for all the added permissions.
   - Exposer an API 
+    - Go to Expose an API from side nav
+    - ![image](https://user-images.githubusercontent.com/116639881/199479501-e89ece11-c174-437a-87b2-2dd7328e6e22.png)
+    - Set the Wep App URI to api://{{azure-appservice-web-domain}}/client-id
+      - App registration client ID
+      - Web app URI
+      - ![image](https://user-images.githubusercontent.com/116639881/199482168-0bf901b7-9be9-4920-911e-67d7ea916138.png)
+      - Sample
+      - ![image](https://user-images.githubusercontent.com/116639881/199482584-07d8f81b-c35c-4dd1-b308-b2eb88fe1989.png)
+    - Click Save.
+    - Add a scope
+      - Click on “Add a scope” button.
+      - ![image](https://user-images.githubusercontent.com/116639881/199482881-458af6a5-bfa7-4ae6-9c1b-bc82d2aa6100.png)
+      - Fill up the form with “default” values and click add scope.
+      - ![image](https://user-images.githubusercontent.com/116639881/199482956-a3439c9a-f9aa-4e23-bee3-bc01fe081cc1.png)
+    - Add a client Application
+      - Click on add a client application
+      - ![image](https://user-images.githubusercontent.com/116639881/199483158-d57c006f-fe5e-41ee-8d8b-99e7a4fd08b6.png)
+      - Fill-up the form with this GUID "5e3ce6c0-2b1f-4285-8d4b-75ee78787346".
+      - Select the recently created scope and then click add application.
+      - ![image](https://user-images.githubusercontent.com/116639881/199483340-b0f0447d-6120-4903-9059-a6eaf007fa45.png)
+    - Properly configured app registration should look like this
+    - ![image](https://user-images.githubusercontent.com/116639881/199483911-bda69122-365c-48a4-a412-4bd9613e2940.png)
+
+## Key Vault Configuration
+ - Add access policies to your Key Vault
+   - **User**
+     - Go to Azure Key Vault from the resource group that was recently created.
+     - On the side navigation, click on “Access Policies”.
+     - Click on “Create” button.
+     - ![image](https://user-images.githubusercontent.com/116639881/199484374-01224422-28a9-499c-8833-b6904f5cab20.png)
+     - Click on **Select All** from the **Secret Permissions** segment.
+     - ![image](https://user-images.githubusercontent.com/116639881/199484500-5b2a265b-2227-4799-b32b-3c9cf1a32457.png)
+     - Click next and then on principal, select your own email address.
+     - ![image](https://user-images.githubusercontent.com/116639881/199484591-46b31e30-cc37-4261-a2e8-0cd3b85f34cd.png)
+     - Click next, important: skip the Application (Optional) part, do not select any application, and then click next.
+     - ![image](https://user-images.githubusercontent.com/116639881/199484688-2cac9e68-51ef-4c0e-8418-08ddd1292587.png)
+     - Click on create.
+   - **API**
+     - Follow the above steps to add API Principal. 
+     - In step 5 we need to add Principal ID. Here are steps to find Principal ID.
+     - To get the principal, go to the Azure App Service of your API.
+     - On the side navigation, click on identity.
+     - ![image](https://user-images.githubusercontent.com/116639881/199485360-588a94c2-6318-4a5b-be51-036be7478884.png)
+     - Copy the Object (Principal) Id.
+     - ![image](https://user-images.githubusercontent.com/116639881/199485473-22a99915-cd0c-40ef-a41b-4c99dc6840ef.png)
+
+## Create 4 Secret entries to Key Vault.
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
