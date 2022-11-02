@@ -1,4 +1,80 @@
 # Prerequisites
+You will need:
+- Tools for Deployment
+  - VS Code with Azure Tools extension
+  - Visual Studio 2022
+
+- An azure subscription where you can create the following kinds of resources
+  - App Service
+  - App Service (2)
+  - App Service Plan (2)
+  - Azure SQL Server
+  - Azure SQL Database
+  - Azure Storage Account
+  - Azure Key Vault
+  - App Registration
+
+- A developer tenant with O365 subscription and Teams side-loading app enabled.
+
+# Manual Deployment
+
+## Deploy to Azure subscription
+Please follow the steps below to deploy the app template:
+
+- Download the whole solution folder from GitHub
+- Unzip the files to a folder
+- Navigate to the below path to open “azuredeploy.parameters.json” 
+"<<Path of extracted project folder>>\Deployment\Azure\azuredeploy.parameters.json"
+- Update the following parameters on azuredeploy.parameters.json
+  - app_name – name of the application in lowercase. Please make sure to have app name in lowercase.
+  - environment_suffix – (optional, eg. dev|int|prod)
+  - tenant_id – id of the tenant/directory, can be retrieved from [Properties - Microsoft Azure](https://portal.azure.com/#view/Microsoft_AAD_IAM/TenantPropertiesBlade)
+  - subscription_id - id of the subscription, can be retrieved from [azure subscription](https://portal.azure.com/#view/Microsoft_Azure_Billing/SubscriptionsBlade)
+- Open the windows PowerShell and navigate to the azure deployment folder by typing the following command below:
+  - cd “<<Path of extracted project folder>>\deployment\azure”
+- Authenticate an account on Azure Portal on PowerShell window by typing the following command below: 
+  - Connect-AzureRmAccount
+- Type and enter credential which is used to access the azure portal where the resources are to be deployed
+- On successful authentication you should see Account, SubscriptionName, SubscriptionId, TenantId and Environment on the Window PowerShell.
+![image](https://user-images.githubusercontent.com/116639881/199461618-0783c159-2ce9-4385-9aa9-415aef396505.png)
+- Run the deployment by typing the following command below:
+  - .\Deploy-AzureResourceGroup.ps1
+- Type “R” to proceed further
+- Note: - If an error occurs that document is not digitally signed please execute below command then proceed with deployment
+  - Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+- Script will ask for inputs like ResourceGroupLocation and ResourceGroupName. Region options can be seen on this link [Create a resource group - Microsoft Azure](https://portal.azure.com/#create/Microsoft.ResourceGroup). Type region where the resource group should be located.
+![image](https://user-images.githubusercontent.com/116639881/199461939-c2a0706e-0cbe-46f7-84e4-b995247c8dd7.png)
+- Once all the resources are deployed the message below will be displayed in PowerShell console.
+![image](https://user-images.githubusercontent.com/116639881/199462056-9b4a68aa-2b41-44df-ae78-5bd41e7fb064.png)
+- A sign-in will prompt again for creation of app registration, after a successful sign-in, an app registration should be created.
+![image](https://user-images.githubusercontent.com/116639881/199462117-71c4fede-63f9-43ef-8d27-d0276147e362.png)
+
+## App Registration Configuration
+- Navigate to the App Registration that was recently created.
+- Go to Azure Portal=Azure Active Directory=App Registrations.
+
+- ![Picture1](https://user-images.githubusercontent.com/116639881/199468908-85482c01-c00e-418a-af21-8330a3143b04.png)
+
+- Select <App Name>-app-registration.
+  - API Permissions
+    - Add the following API delegated Permissions:
+      - Microsoft.Graph
+        - People.Read
+        - User.Read
+      - SharePoint
+        - Sites.Search.All
+        - ![image](https://user-images.githubusercontent.com/116639881/199472800-3bcf642d-9b3f-4a10-a32a-5236c175a22f.png)
+
+
+
+    - Grant admin consent for all the added permissions.
+  - Exposer an API 
+
+
+
+
+
+# Prerequisites
 
 You will need:
 - Tools for Deployment
@@ -191,3 +267,4 @@ _**Note: A publish profile will be created upon following these steps.**_
 # Further Reading
 - Steps 1 to 3 can be automated using Azure Devops CI/CD Build & Release Pipelines, see this [link](https://docs.microsoft.com/en-us/azure/devops/pipelines/targets/webapp?view=azure-devops&tabs=windows%2Cclassic) for more info.
 - ARM Template deployment requires resource provider, see this [link](https://docs.microsoft.com/en-us/azure/azure-resource-manager/management/resource-providers-and-types#register-resource-provider-1) for more info.
+***
