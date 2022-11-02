@@ -1,5 +1,5 @@
 # Prerequisites
-You will need:
+To begin, you will need:
 - Tools for Deployment
   - VS Code with Azure Tools extension
   - Visual Studio 2022
@@ -18,30 +18,33 @@ You will need:
 
 # Manual Deployment
 
-## Deploy to Azure subscription
-Please follow the steps below to deploy the app template:
-
+## 1. Update parameters file
 - Download the whole solution folder from GitHub
 - Unzip the files to a folder
 - Navigate to the below path to open “azuredeploy.parameters.json” 
-"<<Path of extracted project folder>>\Deployment\Azure\azuredeploy.parameters.json"
+  - `<<Path of extracted project folder>>\Deployment\Azure\azuredeploy.parameters.json`
 - Update the following parameters on azuredeploy.parameters.json
   - app_name – name of the application in lowercase. Please make sure to have app name in lowercase.
   - environment_suffix – (optional, eg. dev|int|prod)
   - tenant_id – id of the tenant/directory, can be retrieved from [Properties - Microsoft Azure](https://portal.azure.com/#view/Microsoft_AAD_IAM/TenantPropertiesBlade)
   - subscription_id - id of the subscription, can be retrieved from [azure subscription](https://portal.azure.com/#view/Microsoft_Azure_Billing/SubscriptionsBlade)
+
+
+## 2. Deploy to Azure subscription
+### Execute Scripts
+Please follow the steps below to deploy the app template:
 - Open the windows PowerShell and navigate to the azure deployment folder by typing the following command below:
-  - cd “<<Path of extracted project folder>>\deployment\azure”
+  - `cd “<<Path of extracted project folder>>\deployment\azure”`
 - Authenticate an account on Azure Portal on PowerShell window by typing the following command below: 
-  - Connect-AzureRmAccount
+  - `Connect-AzureRmAccount`
 - Type and enter credential which is used to access the azure portal where the resources are to be deployed
 - On successful authentication you should see Account, SubscriptionName, SubscriptionId, TenantId and Environment on the Window PowerShell.
 ![image](https://user-images.githubusercontent.com/116639881/199461618-0783c159-2ce9-4385-9aa9-415aef396505.png)
 - Run the deployment by typing the following command below:
-  - .\Deploy-AzureResourceGroup.ps1
-- Type “R” to proceed further
+  - `.\Deploy-AzureResourceGroup.ps1`
+- Type “R” to proceed further.
 - Note: - If an error occurs that document is not digitally signed please execute below command then proceed with deployment
-  - Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+  - `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`
 - Script will ask for inputs like ResourceGroupLocation and ResourceGroupName. Region options can be seen on this link [Create a resource group - Microsoft Azure](https://portal.azure.com/#create/Microsoft.ResourceGroup). Type region where the resource group should be located.
 ![image](https://user-images.githubusercontent.com/116639881/199461939-c2a0706e-0cbe-46f7-84e4-b995247c8dd7.png)
 - Once all the resources are deployed the message below will be displayed in PowerShell console.
@@ -49,13 +52,12 @@ Please follow the steps below to deploy the app template:
 - A sign-in will prompt again for creation of app registration, after a successful sign-in, an app registration should be created.
 ![image](https://user-images.githubusercontent.com/116639881/199462117-71c4fede-63f9-43ef-8d27-d0276147e362.png)
 
-## App Registration Configuration
+## 3. App Registration Configuration
 - Navigate to the App Registration that was recently created.
-- Go to Azure Portal=Azure Active Directory=App Registrations.
-
+- Go to `Azure Portal/Azure Active Directory/App Registrations`.
 - ![Picture1](https://user-images.githubusercontent.com/116639881/199468908-85482c01-c00e-418a-af21-8330a3143b04.png)
 
-- Select {{App Name}}-app-registration.
+- Select `<<App Name>>-app-registration`
   - API Permissions
     - Add the following API delegated Permissions:
       - Microsoft.Graph
@@ -68,7 +70,7 @@ Please follow the steps below to deploy the app template:
   - Exposer an API 
     - Go to Expose an API from side nav
     - ![image](https://user-images.githubusercontent.com/116639881/199479501-e89ece11-c174-437a-87b2-2dd7328e6e22.png)
-    - Set the Wep App URI to api://{{azure-appservice-web-domain}}/client-id
+    - Set the Wep App URI to `api://<<azure-appservice-web-domain>>/client-id`
       - App registration client ID
       - Web app URI
       - ![image](https://user-images.githubusercontent.com/116639881/199482168-0bf901b7-9be9-4920-911e-67d7ea916138.png)
@@ -89,7 +91,7 @@ Please follow the steps below to deploy the app template:
     - Properly configured app registration should look like this
     - ![image](https://user-images.githubusercontent.com/116639881/199483911-bda69122-365c-48a4-a412-4bd9613e2940.png)
 
-## Key Vault Configuration
+## 4. Key Vault Configuration
  - Add access policies to your Key Vault
    - **User**
      - Go to Azure Key Vault from the resource group that was recently created.
@@ -112,7 +114,73 @@ Please follow the steps below to deploy the app template:
      - Copy the Object (Principal) Id.
      - ![image](https://user-images.githubusercontent.com/116639881/199485473-22a99915-cd0c-40ef-a41b-4c99dc6840ef.png)
 
-## Create 4 Secret entries to Key Vault.
+## 5. Create 4 Secret entries to Key Vault
+### Steps to add Secrets
+Below are the steps to add secrets which will be required later -  
+ - Navigate to your Key Vault from the Resource Group that was recently created and select 'Secrets' then click on 'Generate/Import' as shown in below image – 
+ - ![image](https://user-images.githubusercontent.com/116639881/199488382-b64159b9-9d92-4cbf-ad9b-a30960322d07.png)
+ - After clicking on "Generate/Import", update "Name" and "Secret Value" and click on create to add a secret.
+ - ![image](https://user-images.githubusercontent.com/116639881/199488693-7449b5d6-bc5a-4744-935d-93559d4e9689.png)
+### Add four Secrets - 
+   - **necsus-appreg-secret** - This is the first secret which needs to be added. This is the app registration secret that needs to get generated.
+      - In the Azure portal, in App registrations, select your application.
+      - Select Certificates & secrets > Client secrets > New client secret.
+      - Add a description for your client secret.
+      - Select an expiration for the secret or specify a custom lifetime.
+      - A client’s secret lifetime is limited to two years (24 months) or less. You can't specify a custom lifetime longer than 24 months.
+      - Microsoft recommends that you set an expiration value of less than 12 months.
+      - Select Add.
+      - Record the secret's value for use in your client application code. This secret value is never displayed again after you leave this page.
+      - Follow the steps as mentioned in [section](https://github.com/OfficeDev/microsoft-teams-apps-sustain/wiki/Deployment-guide/_edit#steps-to-add-secrets) and update Name "**necsus-appreg-secret**" and secret Value as value generated in above step.
+
+   - **necsus-blob-connectionstring ** - This is the second secret that needs to be added. This is the connection string of your blob storage/storage account.
+     - Go to resource group that was created.
+     - Navigate to blob storage/storage account.
+     - On the side navigation, go to Access Keys.
+     - Click on Show button beside the Connection String on key1.
+     - ![image](https://user-images.githubusercontent.com/116639881/199489717-dba77fe3-c80b-4393-8c86-dbddd9138466.png)
+     - To create new secret, follow steps mentioned in [section](https://github.com/OfficeDev/microsoft-teams-apps-sustain/wiki/Deployment-guide/_edit#steps-to-add-secrets), update Name as "**necsus-blob-connectionstring**" and Secret Value as generated in above steps i.e., connection string value of "Key1".
+
+   - **necsus-blob-key** - This is the third secret that needs to be added. This is the access key of your blob storage/storage account.
+     - Go to a resource group that was created.
+     - Navigate to blob storage/storage account.
+     - On the side navigation, go to Access Keys.
+     - Click on Show button beside the Key on key1.
+     - ![image](https://user-images.githubusercontent.com/116639881/199495933-112dd3a9-f9b4-463c-ab9b-5f9de05b7eb7.png)
+     - To create a new secret, follow steps mentioned in [section](https://github.com/OfficeDev/microsoft-teams-apps-sustain/wiki/Deployment-guide/_edit#steps-to-add-secrets), update Name as "**necsus-blob-key**" and Secret Value as generated in above steps i.e., Key value of ‘Key 1’
+
+   - **necsus-sql-connection-string** - This is the fourth secret that needs to be added.
+     - Go to the resource group that was created.
+     - Navigate to SQL Server resource.
+     - Click on the Reset Password button.
+     - ![image](https://user-images.githubusercontent.com/116639881/199496290-78097516-312c-4b05-a9e5-1c4c389b9510.png)
+     - Set a new password and click save.
+     - ![image](https://user-images.githubusercontent.com/116639881/199496384-5413be89-022a-4b6b-bbf9-4e568a329182.png)
+     - After resetting it, navigate to the resource group again and go to SQL Database resource.
+     - On the side nav, there should be a "Connection Strings" menu.
+     - ![image](https://user-images.githubusercontent.com/116639881/199496571-fc106da9-5842-467d-a0f7-c420bbc397ab.png)
+     - Copy the ADO.NET SQL Connection String.
+     - `Note: make sure to replace the {your_password} string with the recently updated password.`
+     - ![image](https://user-images.githubusercontent.com/116639881/199496731-14996d9e-9ceb-44fe-956d-f462c2435674.png)
+     - To create a new secret, follow the steps as mentioned in [section](https://github.com/OfficeDev/microsoft-teams-apps-sustain/wiki/Deployment-guide/_edit#steps-to-add-secrets), update Name as "**necsus-sql-connection-string**" and Secret Value as generated in above steps i.e., SQL connection string.
+
+- There should be a total of 4 secrets to the Key Vault.
+- ![image](https://user-images.githubusercontent.com/116639881/199497695-eaf3196e-40f8-40de-bdcb-17802729c1ec.png)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
