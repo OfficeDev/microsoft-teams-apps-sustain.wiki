@@ -187,7 +187,7 @@ Below are the steps to add secrets which will be required later -
    - `"KeyVaultName": "{Key valult name)"`
    - `"SharePointDomain": "{xxxxxxxxxx.sharepoint.com}"`
    - `"UserAgent": "ISV|{App Name}|Sustainability"`
- - `Note – In “User Agent”, App Name can be anything, but it is recommended to update the same app name which we provided in “azuredeploy.parameters.json” in path "<<Path of extracted project folder>>\Deployment\Azure\azuredeploy.parameters.json”. 
+ - `Note – In “User Agent”, App Name can be anything, but it is recommended to update the same app name which we provided in “azuredeploy.parameters.json” in path "<<Path of extracted project folder>>\Deployment\Azure\azuredeploy.parameters.json”.`
 
 ## 7. Deploy Web & API
 - Open PowerShell (if PowerShell window is already open, make sure to close and open it) and navigate to Deployment folder by typing the command below
