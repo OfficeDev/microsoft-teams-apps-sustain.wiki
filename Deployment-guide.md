@@ -68,7 +68,7 @@ Please follow the steps below to deploy the app template:
       - SharePoint
         - Sites.Search.All
     - Grant admin consent for all the added permissions.
-> > > > > > > ![image](https://user-images.githubusercontent.com/116639881/199472800-3bcf642d-9b3f-4a10-a32a-5236c175a22f.png)
+> ![image](https://user-images.githubusercontent.com/116639881/199472800-3bcf642d-9b3f-4a10-a32a-5236c175a22f.png)
 
   - Exposer an API 
     - Go to Expose an API from side nav
