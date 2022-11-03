@@ -141,7 +141,7 @@ Below are the steps to add secrets which will be required later -
      - Navigate to blob storage/storage account.
      - On the side navigation, go to Access Keys.
      - Click on Show button beside the Connection String on key1.
-     - ![image](https://user-images.githubusercontent.com/116639881/199489717-dba77fe3-c80b-4393-8c86-dbddd9138466.png)
+     > ![image](https://user-images.githubusercontent.com/116639881/199489717-dba77fe3-c80b-4393-8c86-dbddd9138466.png)
      - To create new secret, follow steps mentioned in [section](https://github.com/OfficeDev/microsoft-teams-apps-sustain/wiki/Deployment-guide/_edit#steps-to-add-secrets), update Name as "**necsus-blob-connectionstring**" and Secret Value as generated in above steps i.e., connection string value of "Key1".
 
    - **necsus-blob-key** - This is the third secret that needs to be added. This is the access key of your blob storage/storage account.
