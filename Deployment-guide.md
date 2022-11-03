@@ -252,10 +252,6 @@ Below are the steps to add secrets which will be required later -
    - Add the URL of the Web UI in the Allowed Origins.
    - Click Save.
 
-# Troubleshooting
-Please check the [Troubleshooting](https://github.com/OfficeDev/microsoft-teams-apps-company-communicator/wiki/Troubleshooting-powershell-script) guide.
-
-
 
 
 
