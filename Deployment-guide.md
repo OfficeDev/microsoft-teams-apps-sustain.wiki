@@ -70,7 +70,7 @@ Please follow the steps below to deploy the app template:
     - Grant admin consent for all the added permissions.
 > ![image](https://user-images.githubusercontent.com/116639881/199472800-3bcf642d-9b3f-4a10-a32a-5236c175a22f.png)
 
-  - Exposer an API 
+  - Expose an API 
     - Go to Expose an API from side nav
     > ![image](https://user-images.githubusercontent.com/116639881/199479501-e89ece11-c174-437a-87b2-2dd7328e6e22.png)
     - Set the Wep App URI to `api://<<azure-appservice-web-domain>>/client-id`
@@ -104,7 +104,7 @@ Please follow the steps below to deploy the app template:
      - Click on **Select All** from the **Secret Permissions** segment.
      > ![image](https://user-images.githubusercontent.com/116639881/199484500-5b2a265b-2227-4799-b32b-3c9cf1a32457.png)
      - Click next and then on principal, select your own email address.
-     > ![image](https://user-images.githubusercontent.com/116639881/199484591-46b31e30-cc37-4261-a2e8-0cd3b85f34cd.png)
+     > ![image](https://user-images.githubusercontent.com/116639881/199721184-36a8fc9d-607c-403f-9c3f-0da4d420d2bf.png)
      - Click next, important: skip the Application (Optional) part, do not select any application, and then click next.
      > ![image](https://user-images.githubusercontent.com/116639881/199484688-2cac9e68-51ef-4c0e-8418-08ddd1292587.png)
      - Click on create.
