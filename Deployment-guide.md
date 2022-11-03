@@ -21,13 +21,17 @@ To begin, you will need:
 ## 1. Update parameters file
 - Download the whole solution folder from GitHub
 - Unzip the files to a folder
-- Navigate to the below path to open “azuredeploy.parameters.json” 
+- Navigate to the below path to open “azuredeploy.parameters.json”. Please update the parameters in the file.
   - `<<Path of extracted project folder>>\Deployment\Azure\azuredeploy.parameters.json`
-- Update the following parameters on azuredeploy.parameters.json
+<img width="278" alt="image" src="https://user-images.githubusercontent.com/116639881/199654906-19248d00-cde3-48ad-a207-ee6488468993.png">
+
+- Replace `<<value>>` with appropriate value for all the required fields. Make sure you review the default values for optional fields.
+- Refer to the following:
   - app_name – Name of the application in lowercase. **Make sure to have app name in lowercase**.
   - environment_suffix – It can be optional, e.g., dev|int|prod.
   - tenant_id – Tenant Id of the Azure subscription. Copy tenant id from [Properties - Microsoft Azure](https://portal.azure.com/#view/Microsoft_AAD_IAM/TenantPropertiesBlade)
   - subscription_id - Azure subscription to deploy the solution to (MUST be associated with the Azure AD of the Office 365 tenant that you wish to deploy this solution to.) e.g., 22f602c4-1b8f-46df-8b73-45d7bdfbf58e.It can be retrieved from [azure subscription](https://portal.azure.com/#view/Microsoft_Azure_Billing/SubscriptionsBlade)
+
 
 ## 2. Execute Scripts
 ### a. Deploy Resources to Azure subscription
@@ -169,25 +173,34 @@ Below are the steps to add secrets which will be required later -
 
 ## 6. Web & API Configuration
 ### a. WEB
- - Navigate to the below path to open “config.json”.
+ - Navigate to the below path to open “config.json” and update 'REACT_APP_BASE_URL' parameter.
    - `<<Path of extracted project folder>>\WebUI\build\config.json`
- - Modify below values -
-   - REACT_APP_BASE_URL": {Azure API App service url},
-   - "REACT_APP_TEAMS_APP_ID": "48fe6333-5b87-42a6-c800-2735fdd5e70c",
-   - "REACT_APP_CHALLENGE_PAGE_ID": "56542934-1b74-409f-8d73-6b8e585043d8",
-   - "REACT_APP_HOME_PAGE_ID": "fdc7f83b-acb4-495a-b024-025199d0ab67"
+<img width="373" alt="image" src="https://user-images.githubusercontent.com/116639881/199656132-d48633e7-c4df-4f69-bb19-cefa0b7e371b.png">
 
+ - Replace `<<value>>` with appropriate value for 'REACT_APP_BASE_URL' fields. Refer the below for updating parameter -
+   - REACT_APP_BASE_URL": {Azure API App service url},
+ 
 ### b. API
- - Navigate to the below path to open "appsettings.json" and update tenant ID.
+ - Navigate to the below path to open "appsettings.json" and update 'TenantID' parameter.
    - `<<Path of extracted project folder>>\WebAPI\appsettings.json`
- - Navigate to the below path to open "appsettings.Production.json" and update below values -
-   - `"Audiences": "api://{API App service url}/{App Registration Client ID} {App  Registration Client ID}"`
-   - `"ClientId": "{App Registration Client ID}"`
-   - `"ClientSecret": "{App Registration Client secret}"`
-   - `"KeyVaultName": "{Key valult name)"`
-   - `"SharePointDomain": "{xxxxxxxxxx.sharepoint.com}"`
-   - `"UserAgent": "ISV|{App Name}|Sustainability"`
- - `Note – In “User Agent”, App Name can be anything, but it is recommended to update the same app name which we provided in “azuredeploy.parameters.json” in path "<<Path of extracted project folder>>\Deployment\Azure\azuredeploy.parameters.json”.`
+<img width="407" alt="image" src="https://user-images.githubusercontent.com/116639881/199656466-7322ae2a-e7e6-40f5-88eb-854047cce07b.png">
+
+ - Replace `<<value>>` with appropriate value for 'TenantId' fields. Refer the below for updating parameter -
+   - TenantId: Tenant Id of the Azure subscription. Copy tenant id from [Properties - Microsoft Azure](https://portal.azure.com/#view/Microsoft_AAD_IAM/TenantPropertiesBlade),
+
+ - Navigate to the below path to open "appsettings.Production.json" and update all parameters -
+   - `"<<Path of extracted project folder>>\WebAPI\appsettings.production.json`
+<img width="460" alt="image" src="https://user-images.githubusercontent.com/116639881/199657309-a53847b6-e80f-4157-bee6-55b0327db6af.png">
+
+ - Replace `<<value>>` with appropriate value for all the required fields.
+ - Refer the below for updating parameter - 
+   - `Audiences: "api://{API App service url}/{App Registration Client ID} {App  Registration Client ID}"`
+   - `ClientId: "{App Registration Client ID}"`
+   - `ClientSecret: "{App Registration Client secret}"`
+   - `KeyVaultName: "{Key valult name)"`
+   - `SharePointDomain: "{xxxxxxxxxx.sharepoint.com}"`
+   - `UserAgent: "ISV|{App Name}|Sustainability"`
+- `Note – In “User Agent”, App Name can be anything, but it is recommended to update the same app name which we provided in “azuredeploy.parameters.json” in path "<<Path of extracted project folder>>\Deployment\Azure\azuredeploy.parameters.json”.`
 
 ## 7. Deploy Web & API
 - Open PowerShell (if PowerShell window is already open, make sure to close and open it) and navigate to Deployment folder by typing the command below
@@ -210,8 +223,19 @@ Below are the steps to add secrets which will be required later -
 - ![image](https://user-images.githubusercontent.com/116639881/199503523-46d9b7f1-f201-41fc-90f4-a44a63a5a39c.png)`
 
 ## 8. Upload the file to Teams
- - Go to the below path to open "config.json"- 
+ - Go to the below path to open "manifest.json" and update all the parameters.
    - `<<Path of extracted project folder>>/Deployment/Teams/prod`
+<img width="512" alt="image" src="https://user-images.githubusercontent.com/116639881/199659327-edc86eae-28ce-4c39-8032-38accbc8c614.png">
+
+ - Replace `<<value>>` with appropriate value for all the required fields.
+ - Refer the following to update the parameters - 
+   - `websiteUrl: {Client App URI}`
+   - `privacyUrl: {Client App URI}/privacy/`
+   - `termsOfUseUrl: {Client App URI} /termsofuse`
+   - `contentUrl: {Client App URI}`
+   - `id: {App registration Client Id},`
+   - `resource: {Exposed API application ID Uri e.g., api://client-app-uri}`
+
  - Select "color.png","manifest.json","outline.png" and send to "compressed folder" and rename the compressed folder to "Sustainability".
  - ![image](https://user-images.githubusercontent.com/116639881/199505629-d01b75f0-a9d4-47a2-b97d-9ba2b94036f4.png)
  - Go to [Microsoft Teams Admin Center](https://admin.teams.microsoft.com/policies/manage-apps)
