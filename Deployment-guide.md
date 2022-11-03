@@ -55,12 +55,10 @@ Please follow the steps below to deploy the app template:
 - A sign-in will prompt again for creation of app registration, after a successful sign-in, an app registration should be created.
 ![image](https://user-images.githubusercontent.com/116639881/199462117-71c4fede-63f9-43ef-8d27-d0276147e362.png)
 
-
 ## 3. App Registration Configuration
 - Navigate to the App Registration that was recently created.
-- Go to `Azure Portal/Azure Active Directory/App Registrations`.
-- ![Picture1](https://user-images.githubusercontent.com/116639881/199468908-85482c01-c00e-418a-af21-8330a3143b04.png)
-
+- A Go to Azure Portal/Azure Active Directory/App Registrations
+> ![image](https://user-images.githubusercontent.com/116639881/199468908-85482c01-c00e-418a-af21-8330a3143b04.png)
 - Select `<<App Name>>-app-registration`
   - API Permissions
     - Add the following API delegated Permissions:
@@ -69,31 +67,32 @@ Please follow the steps below to deploy the app template:
         - User.Read
       - SharePoint
         - Sites.Search.All
-        - ![image](https://user-images.githubusercontent.com/116639881/199472800-3bcf642d-9b3f-4a10-a32a-5236c175a22f.png)
     - Grant admin consent for all the added permissions.
+> > > > > > > ![image](https://user-images.githubusercontent.com/116639881/199472800-3bcf642d-9b3f-4a10-a32a-5236c175a22f.png)
+
   - Exposer an API 
     - Go to Expose an API from side nav
-    - ![image](https://user-images.githubusercontent.com/116639881/199479501-e89ece11-c174-437a-87b2-2dd7328e6e22.png)
+    > ![image](https://user-images.githubusercontent.com/116639881/199479501-e89ece11-c174-437a-87b2-2dd7328e6e22.png)
     - Set the Wep App URI to `api://<<azure-appservice-web-domain>>/client-id`
       - App registration client ID
       - Web app URI
-      - ![image](https://user-images.githubusercontent.com/116639881/199482168-0bf901b7-9be9-4920-911e-67d7ea916138.png)
+      > ![image](https://user-images.githubusercontent.com/116639881/199482168-0bf901b7-9be9-4920-911e-67d7ea916138.png)
       - Sample
-      - ![image](https://user-images.githubusercontent.com/116639881/199482584-07d8f81b-c35c-4dd1-b308-b2eb88fe1989.png)
+      > ![image](https://user-images.githubusercontent.com/116639881/199482584-07d8f81b-c35c-4dd1-b308-b2eb88fe1989.png)
     - Click Save.
     - Add a scope
       - Click on “Add a scope” button.
-      - ![image](https://user-images.githubusercontent.com/116639881/199482881-458af6a5-bfa7-4ae6-9c1b-bc82d2aa6100.png)
+      > ![image](https://user-images.githubusercontent.com/116639881/199482881-458af6a5-bfa7-4ae6-9c1b-bc82d2aa6100.png)
       - Fill up the form with “default” values and click add scope.
-      - ![image](https://user-images.githubusercontent.com/116639881/199482956-a3439c9a-f9aa-4e23-bee3-bc01fe081cc1.png)
+      > ![image](https://user-images.githubusercontent.com/116639881/199482956-a3439c9a-f9aa-4e23-bee3-bc01fe081cc1.png)
     - Add a client Application
       - Click on add a client application
-      - ![image](https://user-images.githubusercontent.com/116639881/199483158-d57c006f-fe5e-41ee-8d8b-99e7a4fd08b6.png)
+      > ![image](https://user-images.githubusercontent.com/116639881/199483158-d57c006f-fe5e-41ee-8d8b-99e7a4fd08b6.png)
       - Fill-up the form with this GUID "5e3ce6c0-2b1f-4285-8d4b-75ee78787346".
       - Select the recently created scope and then click add application.
-      - ![image](https://user-images.githubusercontent.com/116639881/199483340-b0f0447d-6120-4903-9059-a6eaf007fa45.png)
+      > ![image](https://user-images.githubusercontent.com/116639881/199483340-b0f0447d-6120-4903-9059-a6eaf007fa45.png)
     - Properly configured app registration should look like this
-    - ![image](https://user-images.githubusercontent.com/116639881/199483911-bda69122-365c-48a4-a412-4bd9613e2940.png)
+    > ![image](https://user-images.githubusercontent.com/116639881/199483911-bda69122-365c-48a4-a412-4bd9613e2940.png)
 
 ## 4. Key Vault Configuration
  - Add access policies to your Key Vault
@@ -101,30 +100,30 @@ Please follow the steps below to deploy the app template:
      - Go to Azure Key Vault from the resource group that was recently created.
      - On the side navigation, click on “Access Policies”.
      - Click on “Create” button.
-     - ![image](https://user-images.githubusercontent.com/116639881/199484374-01224422-28a9-499c-8833-b6904f5cab20.png)
+     > ![image](https://user-images.githubusercontent.com/116639881/199484374-01224422-28a9-499c-8833-b6904f5cab20.png)
      - Click on **Select All** from the **Secret Permissions** segment.
-     - ![image](https://user-images.githubusercontent.com/116639881/199484500-5b2a265b-2227-4799-b32b-3c9cf1a32457.png)
+     > ![image](https://user-images.githubusercontent.com/116639881/199484500-5b2a265b-2227-4799-b32b-3c9cf1a32457.png)
      - Click next and then on principal, select your own email address.
-     - ![image](https://user-images.githubusercontent.com/116639881/199484591-46b31e30-cc37-4261-a2e8-0cd3b85f34cd.png)
+     > ![image](https://user-images.githubusercontent.com/116639881/199484591-46b31e30-cc37-4261-a2e8-0cd3b85f34cd.png)
      - Click next, important: skip the Application (Optional) part, do not select any application, and then click next.
-     - ![image](https://user-images.githubusercontent.com/116639881/199484688-2cac9e68-51ef-4c0e-8418-08ddd1292587.png)
+     > ![image](https://user-images.githubusercontent.com/116639881/199484688-2cac9e68-51ef-4c0e-8418-08ddd1292587.png)
      - Click on create.
    - **API**
      - Follow the above steps to add API Principal. 
      - In step 5 we need to add Principal ID. Here are steps to find Principal ID.
      - To get the principal, go to the Azure App Service of your API.
      - On the side navigation, click on identity.
-     - ![image](https://user-images.githubusercontent.com/116639881/199485360-588a94c2-6318-4a5b-be51-036be7478884.png)
+     > ![image](https://user-images.githubusercontent.com/116639881/199485360-588a94c2-6318-4a5b-be51-036be7478884.png)
      - Copy the Object (Principal) Id.
-     - ![image](https://user-images.githubusercontent.com/116639881/199485473-22a99915-cd0c-40ef-a41b-4c99dc6840ef.png)
+     > ![image](https://user-images.githubusercontent.com/116639881/199485473-22a99915-cd0c-40ef-a41b-4c99dc6840ef.png)
 
 ## 5. Create 4 Secret entries to Key Vault
 ### Steps to add Secrets
 Below are the steps to add secrets which will be required later -  
  - Navigate to your Key Vault from the Resource Group that was recently created and select 'Secrets' then click on 'Generate/Import' as shown in below image – 
- - ![image](https://user-images.githubusercontent.com/116639881/199488382-b64159b9-9d92-4cbf-ad9b-a30960322d07.png)
+ > ![image](https://user-images.githubusercontent.com/116639881/199488382-b64159b9-9d92-4cbf-ad9b-a30960322d07.png)
  - After clicking on "Generate/Import", update "Name" and "Secret Value" and click on create to add a secret.
- - ![image](https://user-images.githubusercontent.com/116639881/199488693-7449b5d6-bc5a-4744-935d-93559d4e9689.png)
+ > ![image](https://user-images.githubusercontent.com/116639881/199488693-7449b5d6-bc5a-4744-935d-93559d4e9689.png)
 ### Add four Secrets - 
    - **necsus-appreg-secret** - This is the first secret which needs to be added. This is the app registration secret that needs to get generated.
       - In the Azure portal, in App registrations, select your application.
@@ -150,26 +149,26 @@ Below are the steps to add secrets which will be required later -
      - Navigate to blob storage/storage account.
      - On the side navigation, go to Access Keys.
      - Click on Show button beside the Key on key1.
-     - ![image](https://user-images.githubusercontent.com/116639881/199495933-112dd3a9-f9b4-463c-ab9b-5f9de05b7eb7.png)
+     > ![image](https://user-images.githubusercontent.com/116639881/199495933-112dd3a9-f9b4-463c-ab9b-5f9de05b7eb7.png)
      - To create a new secret, follow steps mentioned in [section](https://github.com/OfficeDev/microsoft-teams-apps-sustain/wiki/Deployment-guide/_edit#steps-to-add-secrets), update Name as "**necsus-blob-key**" and Secret Value as generated in above steps i.e., Key value of ‘Key 1’
 
    - **necsus-sql-connection-string** - This is the fourth secret that needs to be added.
      - Go to the resource group that was created.
      - Navigate to SQL Server resource.
      - Click on the Reset Password button.
-     - ![image](https://user-images.githubusercontent.com/116639881/199496290-78097516-312c-4b05-a9e5-1c4c389b9510.png)
+     > ![image](https://user-images.githubusercontent.com/116639881/199496290-78097516-312c-4b05-a9e5-1c4c389b9510.png)
      - Set a new password and click save.
-     - ![image](https://user-images.githubusercontent.com/116639881/199496384-5413be89-022a-4b6b-bbf9-4e568a329182.png)
+     > ![image](https://user-images.githubusercontent.com/116639881/199496384-5413be89-022a-4b6b-bbf9-4e568a329182.png)
      - After resetting it, navigate to the resource group again and go to SQL Database resource.
      - On the side nav, there should be a "Connection Strings" menu.
-     - ![image](https://user-images.githubusercontent.com/116639881/199496571-fc106da9-5842-467d-a0f7-c420bbc397ab.png)
+     > ![image](https://user-images.githubusercontent.com/116639881/199496571-fc106da9-5842-467d-a0f7-c420bbc397ab.png)
      - Copy the ADO.NET SQL Connection String.
      - `Note: make sure to replace the {your_password} string with the recently updated password.`
-     - ![image](https://user-images.githubusercontent.com/116639881/199496731-14996d9e-9ceb-44fe-956d-f462c2435674.png)
+     > ![image](https://user-images.githubusercontent.com/116639881/199496731-14996d9e-9ceb-44fe-956d-f462c2435674.png)
      - To create a new secret, follow the steps as mentioned in [section](https://github.com/OfficeDev/microsoft-teams-apps-sustain/wiki/Deployment-guide/_edit#steps-to-add-secrets), update Name as "**necsus-sql-connection-string**" and Secret Value as generated in above steps i.e., SQL connection string.
 
 - There should be a total of 4 secrets to the Key Vault.
-- ![image](https://user-images.githubusercontent.com/116639881/199497695-eaf3196e-40f8-40de-bdcb-17802729c1ec.png)
+> ![image](https://user-images.githubusercontent.com/116639881/199497695-eaf3196e-40f8-40de-bdcb-17802729c1ec.png)
 
 ## 6. Web & API Configuration
 ### a. WEB
@@ -215,12 +214,12 @@ Below are the steps to add secrets which will be required later -
   - `$app_service_api_name = '<<Name of Azure App Service for API eg. sustain-app-api>>'`
   - `$project_path = '<<Local path of project eg. C:\Users\<UserName>\Desktop\SUSTAINABILITY SUPPORT\microsoft-teams-apps-sustain-main_updated\microsoft-teams-apps-sustain-main\>>'`
 
-  - ![image](https://user-images.githubusercontent.com/116639881/199502930-b09e64b2-0846-4ba8-ae5b-55baff21d9fa.png)
+  > ![image](https://user-images.githubusercontent.com/116639881/199502930-b09e64b2-0846-4ba8-ae5b-55baff21d9fa.png)
 - You will be prompted to sign-in, type the credentials of the user account that connects to Azure Portal.
 - Press "Y" to confirm deployment to API.
 - Press "Y" to confirm deployment to Web.
 - Successful deployment should look like this:
-- ![image](https://user-images.githubusercontent.com/116639881/199503523-46d9b7f1-f201-41fc-90f4-a44a63a5a39c.png)`
+> ![image](https://user-images.githubusercontent.com/116639881/199503523-46d9b7f1-f201-41fc-90f4-a44a63a5a39c.png)`
 
 ## 8. Upload the file to Teams
  - Go to the below path to open "manifest.json" and update all the parameters.
@@ -237,18 +236,18 @@ Below are the steps to add secrets which will be required later -
    - `resource: {Exposed API application ID Uri e.g., api://client-app-uri}`
 
  - Select "color.png","manifest.json","outline.png" and send to "compressed folder" and rename the compressed folder to "Sustainability".
- - ![image](https://user-images.githubusercontent.com/116639881/199505629-d01b75f0-a9d4-47a2-b97d-9ba2b94036f4.png)
+ > ![image](https://user-images.githubusercontent.com/116639881/199505629-d01b75f0-a9d4-47a2-b97d-9ba2b94036f4.png)
  - Go to [Microsoft Teams Admin Center](https://admin.teams.microsoft.com/policies/manage-apps)
  - Click on Manage Apps and then click on Upload new app button.
- - ![image](https://user-images.githubusercontent.com/116639881/199505768-57ec17c6-cfc4-43d9-9be9-0551d8d9cfbd.png)
+ > ![image](https://user-images.githubusercontent.com/116639881/199505768-57ec17c6-cfc4-43d9-9be9-0551d8d9cfbd.png)
  - Select the Manifest zip file and then upload the compressed folder “Sustainability.zip” created in above step.
- - ![image](https://user-images.githubusercontent.com/116639881/199505876-aca28dc0-9c67-42c7-b3c4-cc2fd846a0bb.png)
+ > ![image](https://user-images.githubusercontent.com/116639881/199505876-aca28dc0-9c67-42c7-b3c4-cc2fd846a0bb.png)
 
 ## 7. Include Web UI (client) URL in CORS Allowed Origins of Web API
  - Navigate to the App Service of the API in Azure Portal
  - Look for the CORS under API section
  - In the CORS page:
- - ![image](https://user-images.githubusercontent.com/116639881/199506064-693a2c7e-5655-4e2a-a200-018ac71e157e.png)
+ > ![image](https://user-images.githubusercontent.com/116639881/199506064-693a2c7e-5655-4e2a-a200-018ac71e157e.png)
    - Check the "Enable Access-Control-Allow-Credentials".
    - Add the URL of the Web UI in the Allowed Origins.
    - Click Save.
