@@ -177,7 +177,7 @@ Below are the steps to add secrets which will be required later -
 <img width="373" alt="image" src="https://user-images.githubusercontent.com/116639881/204501175-3a0154d9-f0fd-49da-9643-66230afab06e.png">
 
  - Replace `<<Web API URL>>` with appropriate value for 'REACT_APP_BASE_URL' fields. Refer the below for updating parameter -
-   - REACT_APP_BASE_URL": {Web API URL},
+   - `"REACT_APP_BASE_URL": {Web API URL}`
  
 ### b. API
  - Navigate to the below path to open "appsettings.json" and update 'TenantID' parameter.
@@ -186,19 +186,21 @@ Below are the steps to add secrets which will be required later -
 
 
  - Replace `<<Tenant Id>>` with appropriate value for 'Tenant Id' field. Refer the below for updating parameter -
-   - Tenant Id: Tenant Id of the Azure subscription. Copy tenant id from [Properties - Microsoft Azure](https://portal.azure.com/#view/Microsoft_AAD_IAM/TenantPropertiesBlade),
+   - `"Tenant Id": Tenant Id of the Azure subscription` 
+   - Copy tenant id from [Properties - Microsoft Azure](https://portal.azure.com/#view/Microsoft_AAD_IAM/TenantPropertiesBlade)
 
  - Navigate to the below path to open "appsettings.Production.json" and update all parameters -
    - `"<<Path of extracted project folder>>\WebAPI\appsettings.production.json`
-<img width="460" alt="image" src="https://user-images.githubusercontent.com/116639881/199657309-a53847b6-e80f-4157-bee6-55b0327db6af.png">
+<img width="443" alt="image" src="https://user-images.githubusercontent.com/116639881/204502299-534fbdab-c602-47ef-9f03-a6181e9e3dce.png">
 
- - Replace `<<value>>` with appropriate value for all the required fields.
  - Refer the below for updating parameter - 
-   - `Audiences: "api://{API App service url}/{App Registration Client ID} {App  Registration Client ID}"`
+   - `Audiences: "api://{App Registration Application ID URI} {App  Registration Client ID}"`
    - `ClientId: "{App Registration Client ID}"`
    - `ClientSecret: "{App Registration Client secret}"`
-   - `KeyVaultName: "{Key valult name)"`
-   - `SharePointDomain: "{xxxxxxxxxx.sharepoint.com}"`
+   - `KeyVaultName: "{Azure Key valult name)"`
+   - `SharePointDomain: "{Tenant Domain}.sharepoint.com"`
+   - `Uri: "https://{Name of Blob Storage}.blob.core.windows.net/"`
+   - `AccountName: "{Name of Blob Storage}"`
    - `UserAgent: "ISV|{App Name}|Sustainability"`
 - `Note – In “User Agent”, App Name can be anything, but it is recommended to update the same app name which we provided in “azuredeploy.parameters.json” in path "<<Path of extracted project folder>>\Deployment\Azure\azuredeploy.parameters.json”.`
 
