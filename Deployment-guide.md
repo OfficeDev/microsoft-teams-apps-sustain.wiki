@@ -174,18 +174,19 @@ Below are the steps to add secrets which will be required later -
 ### a. WEB
  - Navigate to the below path to open “config.json” and update 'REACT_APP_BASE_URL' parameter.
    - `<<Path of extracted project folder>>\WebUI\build\config.json`
-<img width="373" alt="image" src="https://user-images.githubusercontent.com/116639881/199656132-d48633e7-c4df-4f69-bb19-cefa0b7e371b.png">
+<img width="373" alt="image" src="https://user-images.githubusercontent.com/116639881/204501175-3a0154d9-f0fd-49da-9643-66230afab06e.png">
 
- - Replace `<<value>>` with appropriate value for 'REACT_APP_BASE_URL' fields. Refer the below for updating parameter -
-   - REACT_APP_BASE_URL": {Azure API App service url},
+ - Replace `<<Web API URL>>` with appropriate value for 'REACT_APP_BASE_URL' fields. Refer the below for updating parameter -
+   - REACT_APP_BASE_URL": {Web API URL},
  
 ### b. API
  - Navigate to the below path to open "appsettings.json" and update 'TenantID' parameter.
    - `<<Path of extracted project folder>>\WebAPI\appsettings.json`
-<img width="407" alt="image" src="https://user-images.githubusercontent.com/116639881/199656466-7322ae2a-e7e6-40f5-88eb-854047cce07b.png">
+<img width="284" alt="image" src="https://user-images.githubusercontent.com/116639881/204501857-7b17680f-332c-47b5-bf68-8fd2b1290029.png">
 
- - Replace `<<value>>` with appropriate value for 'TenantId' fields. Refer the below for updating parameter -
-   - TenantId: Tenant Id of the Azure subscription. Copy tenant id from [Properties - Microsoft Azure](https://portal.azure.com/#view/Microsoft_AAD_IAM/TenantPropertiesBlade),
+
+ - Replace `<<Tenant Id>>` with appropriate value for 'Tenant Id' field. Refer the below for updating parameter -
+   - Tenant Id: Tenant Id of the Azure subscription. Copy tenant id from [Properties - Microsoft Azure](https://portal.azure.com/#view/Microsoft_AAD_IAM/TenantPropertiesBlade),
 
  - Navigate to the below path to open "appsettings.Production.json" and update all parameters -
    - `"<<Path of extracted project folder>>\WebAPI\appsettings.production.json`
