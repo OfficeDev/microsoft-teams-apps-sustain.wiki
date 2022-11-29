@@ -225,18 +225,18 @@ Below are the steps to add secrets which will be required later -
 > ![image](https://user-images.githubusercontent.com/116639881/199503523-46d9b7f1-f201-41fc-90f4-a44a63a5a39c.png)`
 
 ## 8. Upload the file to Teams
- - Go to the below path to open "manifest.json" and update all the parameters.
+ - Go to the below path to open "manifest.json" and update parameters mentioned in below point.
    - `<<Path of extracted project folder>>/Deployment/Teams/prod`
-<img width="512" alt="image" src="https://user-images.githubusercontent.com/116639881/199659327-edc86eae-28ce-4c39-8032-38accbc8c614.png">
+<img width="512" alt="image" src="https://user-images.githubusercontent.com/116639881/204505077-f756f597-a6fd-403b-a16d-0827c8654976.png">
 
- - Replace `<<value>>` with appropriate value for all the required fields.
- - Refer the following to update the parameters - 
-   - `websiteUrl: {Client App URI}`
-   - `privacyUrl: {Client App URI}/privacy/`
-   - `termsOfUseUrl: {Client App URI} /termsofuse`
-   - `contentUrl: {Client App URI}`
+ - Refer the following to update the parameters -
+   - `name: {Company Name}` 
+   - `websiteUrl: {Web App URL}`
+   - `privacyUrl: {Web App URL}/privacy/`
+   - `termsOfUseUrl: {Web App URL}/termsofuse`
+   - `contentUrl: {Web App URL}`
    - `id: {App registration Client Id},`
-   - `resource: {Exposed API application ID Uri e.g., api://client-app-uri}`
+   - `resource: {app registration Application ID URI e.g., api://client-app-uri}`
 
  - Select "color.png","manifest.json","outline.png" and send to "compressed folder" and rename the compressed folder to "Sustainability".
  > ![image](https://user-images.githubusercontent.com/116639881/199505629-d01b75f0-a9d4-47a2-b97d-9ba2b94036f4.png)
@@ -254,6 +254,8 @@ Below are the steps to add secrets which will be required later -
    - Check the "Enable Access-Control-Allow-Credentials".
    - Add the URL of the Web UI in the Allowed Origins.
    - Click Save.
+
+**Note** - If different versions of the same app needs to be installed in same tenant, please update the GUID in manifest file and update the same in [Web Section](https://github.com/OfficeDev/microsoft-teams-apps-sustain/wiki/Deployment-guide/_edit#a-web).
 
 
 
