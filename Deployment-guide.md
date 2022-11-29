@@ -114,8 +114,8 @@ Please follow the steps below to deploy the app template:
      > ![image](https://user-images.githubusercontent.com/116639881/199485360-588a94c2-6318-4a5b-be51-036be7478884.png)
      - Copy the Object (Principal) Id.
      > ![image](https://user-images.githubusercontent.com/116639881/199485473-22a99915-cd0c-40ef-a41b-4c99dc6840ef.png)
-     - Follow the steps mentioned in [User Section](https://github.com/OfficeDev/microsoft-teams-apps-sustain/wiki/Deployment-guide/_edit#user) to add API Principal. 
-     - In step 5 of [User Section](https://github.com/OfficeDev/microsoft-teams-apps-sustain/wiki/Deployment-guide/_edit#user) we need to add Principal ID which we get in third steps.
+     - Follow the steps mentioned in [User Section](https://github.com/OfficeDev/microsoft-teams-apps-sustain/wiki/Deployment-guide#user) to add API Principal. 
+     - In step 5 of [User Section](https://github.com/OfficeDev/microsoft-teams-apps-sustain/wiki/Deployment-guide#user) we need to add Principal ID which we get in third steps.
 
 ## 5. Create 4 Secret entries to Key Vault
 ### Steps to add Secrets
@@ -255,7 +255,7 @@ Below are the steps to add secrets which will be required later -
    - Add the URL of the Web UI in the Allowed Origins.
    - Click Save.
 
-**Note** - If different versions of the same app needs to be installed in same tenant, please update the GUID in manifest file and update the same in [Web Section](https://github.com/OfficeDev/microsoft-teams-apps-sustain/wiki/Deployment-guide/_edit#a-web).
+**Note** - If different versions of the same app needs to be installed in the same tenant, please update the GUID in manifest file and update the same in [Web Section](https://github.com/OfficeDev/microsoft-teams-apps-sustain/wiki/Deployment-guide#a-web).
 
 
 
