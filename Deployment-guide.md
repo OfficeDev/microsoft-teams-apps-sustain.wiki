@@ -134,7 +134,7 @@ Below are the steps to add secrets which will be required later -
       - Microsoft recommends that you set an expiration value of less than 12 months.
       - Select Add.
       - Record the secret's value for use in your client application code. This secret value is never displayed again after you leave this page.
-      - Follow the steps as mentioned in [section](https://github.com/OfficeDev/microsoft-teams-apps-sustain/wiki/Deployment-guide/_edit#steps-to-add-secrets) and update Name "**necsus-appreg-secret**" and secret Value as value generated in above step.
+      - Follow the steps as mentioned in [section](https://github.com/OfficeDev/microsoft-teams-apps-sustain/wiki/Deployment-guide#steps-to-add-secrets) and update Name "**necsus-appreg-secret**" and secret Value as value generated in above step.
 
    - **necsus-blob-connectionstring** - This is the second secret that needs to be added. This is the connection string of your blob storage/storage account.
      - Go to resource group that was created.
@@ -142,7 +142,7 @@ Below are the steps to add secrets which will be required later -
      - On the side navigation, go to Access Keys.
      - Click on Show button beside the Connection String on key1.
      > ![image](https://user-images.githubusercontent.com/116639881/199489717-dba77fe3-c80b-4393-8c86-dbddd9138466.png)
-     - To create new secret, follow steps mentioned in [section](https://github.com/OfficeDev/microsoft-teams-apps-sustain/wiki/Deployment-guide/_edit#steps-to-add-secrets), update Name as "**necsus-blob-connectionstring**" and Secret Value as generated in above steps i.e., connection string value of "Key1".
+     - To create new secret, follow steps mentioned in [section](https://github.com/OfficeDev/microsoft-teams-apps-sustain/wiki/Deployment-guide#steps-to-add-secrets), update Name as "**necsus-blob-connectionstring**" and Secret Value as generated in above steps i.e., connection string value of "Key1".
 
    - **necsus-blob-key** - This is the third secret that needs to be added. This is the access key of your blob storage/storage account.
      - Go to a resource group that was created.
@@ -150,7 +150,7 @@ Below are the steps to add secrets which will be required later -
      - On the side navigation, go to Access Keys.
      - Click on Show button beside the Key on key1.
      > ![image](https://user-images.githubusercontent.com/116639881/199495933-112dd3a9-f9b4-463c-ab9b-5f9de05b7eb7.png)
-     - To create a new secret, follow steps mentioned in [section](https://github.com/OfficeDev/microsoft-teams-apps-sustain/wiki/Deployment-guide/_edit#steps-to-add-secrets), update Name as "**necsus-blob-key**" and Secret Value as generated in above steps i.e., Key value of ‘Key 1’
+     - To create a new secret, follow steps mentioned in [section](https://github.com/OfficeDev/microsoft-teams-apps-sustain/wiki/Deployment-guide#steps-to-add-secrets), update Name as "**necsus-blob-key**" and Secret Value as generated in above steps i.e., Key value of ‘Key 1’
 
    - **necsus-sql-connection-string** - This is the fourth secret that needs to be added.
      - Go to the resource group that was created.
@@ -165,7 +165,7 @@ Below are the steps to add secrets which will be required later -
      - Copy the ADO.NET SQL Connection String.
      - `Note: make sure to replace the {your_password} string with the recently updated password.`
      > ![image](https://user-images.githubusercontent.com/116639881/199496731-14996d9e-9ceb-44fe-956d-f462c2435674.png)
-     - To create a new secret, follow the steps as mentioned in [section](https://github.com/OfficeDev/microsoft-teams-apps-sustain/wiki/Deployment-guide/_edit#steps-to-add-secrets), update Name as "**necsus-sql-connection-string**" and Secret Value as generated in above steps i.e., SQL connection string.
+     - To create a new secret, follow the steps as mentioned in [section](https://github.com/OfficeDev/microsoft-teams-apps-sustain/wiki/Deployment-guide#steps-to-add-secrets), update Name as "**necsus-sql-connection-string**" and Secret Value as generated in above steps i.e., SQL connection string.
 
 - There should be a total of 4 secrets to the Key Vault.
 > ![image](https://user-images.githubusercontent.com/116639881/199497695-eaf3196e-40f8-40de-bdcb-17802729c1ec.png)
