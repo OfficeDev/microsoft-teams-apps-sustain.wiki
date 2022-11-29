@@ -96,7 +96,7 @@ Please follow the steps below to deploy the app template:
 
 ## 4. Key Vault Configuration
  - Add access policies to your Key Vault
-   - **User**
+   ### User
      - Go to Azure Key Vault from the resource group that was recently created.
      - On the side navigation, click on “Access Policies”.
      - Click on “Create” button.
@@ -108,14 +108,14 @@ Please follow the steps below to deploy the app template:
      - Click next, important: skip the Application (Optional) part, do not select any application, and then click next.
      > ![image](https://user-images.githubusercontent.com/116639881/199484688-2cac9e68-51ef-4c0e-8418-08ddd1292587.png)
      - Click on create.
-   - **API**
-     - Follow the above steps to add API Principal. 
-     - In step 5 we need to add Principal ID. Here are steps to find Principal ID.
-     - To get the principal, go to the Azure App Service of your API.
+   ### API
+     - To get the Principal ID, go to the Azure App Service of your API.
      - On the side navigation, click on identity.
      > ![image](https://user-images.githubusercontent.com/116639881/199485360-588a94c2-6318-4a5b-be51-036be7478884.png)
      - Copy the Object (Principal) Id.
      > ![image](https://user-images.githubusercontent.com/116639881/199485473-22a99915-cd0c-40ef-a41b-4c99dc6840ef.png)
+     - Follow the steps mentioned in [User Section](https://github.com/OfficeDev/microsoft-teams-apps-sustain/wiki/Deployment-guide/_edit#user) to add API Principal. 
+     - In step 5 of [User Section](https://github.com/OfficeDev/microsoft-teams-apps-sustain/wiki/Deployment-guide/_edit#user) we need to add Principal ID which we get in third steps.
 
 ## 5. Create 4 Secret entries to Key Vault
 ### Steps to add Secrets
