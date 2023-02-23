@@ -57,18 +57,23 @@ Please follow the steps below to deploy the app template:
 
 ## 3. App Registration Configuration
 - Navigate to the App Registration that was recently created.
-- A Go to Azure Portal/Azure Active Directory/App Registrations
+- Go to Azure Portal/Azure Active Directory/App Registrations
 > ![image](https://user-images.githubusercontent.com/116639881/199468908-85482c01-c00e-418a-af21-8330a3143b04.png)
 - Select `<<App Name>>-app-registration`
   - API Permissions
     - Add the following API delegated Permissions:
       - Microsoft.Graph
-        - People.Read
-        - User.Read
+        - GroupMember.ReadWrite.All
+        - People.Read.All
+        - User.Read.All
       - SharePoint
         - Sites.Search.All
     - Grant admin consent for all the added permissions.
-> ![image](https://user-images.githubusercontent.com/116639881/199472800-3bcf642d-9b3f-4a10-a32a-5236c175a22f.png)
+     <img width="714" alt="image" src="https://user-images.githubusercontent.com/126137619/220903227-2852e60b-2f76-4232-bd4b-a4ee6c629a96.png">
+
+    - Granting GroupMember.ReadWrite.All in the app registration will allow the application to auto add users to the Yammer group.
+    - If need be this permission can be skipped and admin can add all required users to Yammer group manually.
+    - Application will add users to group only if it is a public group, if it is a private Yammer group, admin has to manually add users to ensure sufficient privileges for users.
 
   - Expose an API 
     - Go to Expose an API from side nav
