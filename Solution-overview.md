@@ -33,7 +33,8 @@ The app uses the following external integration endpoints:
 
 | API | Endpoint | Description | Usage in app |
 |---|---|---|---|
-| Graph | /me/people | Get current user’s relevant/related to people | Leaderboard and Challenges to show the names of the people relevant to the current user |
+| Graph | /groups/{group-id} | Update group membership for specified group | Add new user in Yammer group automatically |
+| | /me/people | Get current user’s relevant/related to people | Leaderboard and Challenges to show the names of the people relevant to the current user |
 | | /users/{user-id} | Get specific user | Leaderboard and Dashboard |
 | | /users/{user-id}/photo/$value | Get specific user’s profile photo | Leaderboard and Challenges to show the profile photo of individuals relevant to a user’s account |
 | SharePoint | {site-url}/_api/search | Perform a search query | Query the specified SharePoint site for News and Events |
