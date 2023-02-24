@@ -22,7 +22,8 @@ The app supports the following roles:
 The Azure AD App Registration requires the following delegated permissions:
 
 * Microsoft Graph
-    * **User.Read** (delegated) - Fetch user’s profile information
+    * **GroupMember.ReadWrite.All** (delegated) - Fetch and update group membership for Azure AD groups.
+    * **User.Read.All** (delegated) - Fetch all user’s profile information
     * **People.Read** (delegated) - Fetch user’s relevant people lists with profile information.
 * SharePoint
     * **Sites.Search.All** (delegated) - Running search queries in SharePoint for news and events with audience targeting
