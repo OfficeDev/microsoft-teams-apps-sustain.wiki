@@ -65,12 +65,11 @@ Please follow the steps below to deploy the app template:
       - Microsoft.Graph
         - GroupMember.ReadWrite.All
         - People.Read
-        - People.Read.All
         - User.Read.All
       - SharePoint
         - Sites.Search.All
     - Grant admin consent for all the added permissions.
-     <img width="707" alt="image" src="https://user-images.githubusercontent.com/126137619/220987117-c97ee604-e74b-4f2c-ad4b-e3b7e97deabc.png">
+     <img width="713" alt="image" src="https://user-images.githubusercontent.com/126137619/221143600-c73c6ace-c4d1-4ff4-ae38-8942dc480a57.png">
 
     - Granting GroupMember.ReadWrite.All in the app registration will allow the application to auto add users to the Yammer group.
     - If need be this permission can be skipped and admin can add all required users to Yammer group manually.
