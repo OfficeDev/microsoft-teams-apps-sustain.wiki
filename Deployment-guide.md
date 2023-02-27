@@ -15,6 +15,7 @@ To begin, you will need:
   - App Registration
 
 - A developer tenant with O365 subscription and Teams side-loading app enabled.
+- A SharePoint online site collection that is accessible to all users in the tenant
 
 # Manual Deployment
 
