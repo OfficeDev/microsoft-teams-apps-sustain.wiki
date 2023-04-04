@@ -1,8 +1,8 @@
 # Prerequisites
 To begin, you will need:
 - Tools for Deployment
-  - Install AzureRM module
-    Open a PowerShell window and type below command
+  - AzureRM module
+    ##### Open a PowerShell window and type below command
     > Install-Module AzureRm -Scope CurrentUser
 
 - An azure subscription where you can create the following kinds of resources
