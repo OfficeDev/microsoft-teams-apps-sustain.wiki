@@ -38,7 +38,7 @@ To begin, you will need:
 ## 2. Execute Scripts
 ### a. Deploy Resources to Azure subscription
 Please follow the steps below to deploy the app template:
-- Open the windows PowerShell and navigate to the azure deployment folder by typing the following command below:
+- Open the windows PowerShell - run as administrator and navigate to the azure deployment folder by typing the following command below:
   - `cd “<<Path of extracted project folder>>\deployment\azure”`
 - Authenticate an account on Azure Portal on PowerShell window by typing the following command below: 
   - `Connect-AzureRmAccount`
@@ -50,7 +50,7 @@ Please follow the steps below to deploy the app template:
 - Type “R” to proceed further.
 - Note: - If an error occurs that document is not digitally signed please execute below command then proceed with deployment
   - `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`
-- Script will ask for inputs like ResourceGroupLocation and ResourceGroupName. Region options can be seen on this link [Create a resource group - Microsoft Azure](https://portal.azure.com/#create/Microsoft.ResourceGroup). Type region where the resource group should be located.
+- Script will ask for inputs like ResourceGroupLocation and ResourceGroupName (Name should be text only). Region options can be seen on this link [Create a resource group - Microsoft Azure](https://portal.azure.com/#create/Microsoft.ResourceGroup). Type region where the resource group should be located.
 ![image](https://user-images.githubusercontent.com/116639881/199461939-c2a0706e-0cbe-46f7-84e4-b995247c8dd7.png)
 - Once all the resources are deployed the message below will be displayed in PowerShell console.
 ![image](https://user-images.githubusercontent.com/116639881/199462056-9b4a68aa-2b41-44df-ae78-5bd41e7fb064.png)
@@ -184,7 +184,7 @@ Below are the steps to add secrets which will be required later -
 <img width="373" alt="image" src="https://user-images.githubusercontent.com/116639881/204501175-3a0154d9-f0fd-49da-9643-66230afab06e.png">
 
  - Replace `<<Web API URL>>` with appropriate value for 'REACT_APP_BASE_URL' fields. Refer the below for updating parameter -
-   - `"REACT_APP_BASE_URL": {Web API URL}`
+   - `"REACT_APP_BASE_URL": https://{App service API url}`
  
 ### b. API
  - Navigate to the below path to open "appsettings.json" and update 'TenantID' parameter.
@@ -202,8 +202,9 @@ Below are the steps to add secrets which will be required later -
 
  - Refer the below for updating parameter - 
    - `Audiences: "api://{App Registration Application ID URI} {App  Registration Client ID}"`
+- `Note – There should be a space between App Registration Client ID and App Registration Client ID.`
    - `ClientId: "{App Registration Client ID}"`
-   - `ClientSecret: "{App Registration Client secret}"`
+   - `ClientSecret: "{App Registration Client secret value}"`
    - `KeyVaultName: "{Azure Key valult name)"`
    - `SharePointDomain: "{Tenant Domain}.sharepoint.com"`
    - `Uri: "https://{Name of Blob Storage}.blob.core.windows.net/"`
@@ -259,7 +260,7 @@ Below are the steps to add secrets which will be required later -
  - In the CORS page:
  > ![image](https://user-images.githubusercontent.com/116639881/199506064-693a2c7e-5655-4e2a-a200-018ac71e157e.png)
    - Check the "Enable Access-Control-Allow-Credentials".
-   - Add the URL of the Web UI in the Allowed Origins.
+   - Add the URL of the Web UI e.g., https://{Web App URL} in the Allowed Origins.
    - Click Save.
 
 **Note** - If different versions of the same app needs to be installed in the same tenant, please update the GUID in manifest file and update the same in [Web Section](https://github.com/OfficeDev/microsoft-teams-apps-sustain/wiki/Deployment-guide#a-web).
